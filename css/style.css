@@ -51,11 +51,13 @@ button:hover { background: var(--ink); color: var(--bg); }
 #mn { display: none; }
 .logo { display: block; }
 .logo img { width: 44px; height: 44px; display: block; object-fit: contain; }
-/* Logo: black file in light mode, a dedicated pure-white file in dark mode (no CSS filter, so it stays crisp) */
+/* Logo: light mode uses assets/logo.png, dark mode uses the dedicated white files */
 .logo .lg-d { display: none; }
 [data-theme=dark] .logo .lg-l { display: none; }
 [data-theme=dark] .logo .lg-d { display: block; }
-[data-theme=dark] .stamp { filter: invert(1); }
+/* assets/logo.png is the white logo file, so on the light theme it is forced to solid black (brightness(0) works whether the file is white or black); the dark theme uses logo-white-*.png */
+.logo .lg-l, .stamp { filter: brightness(0); }
+[data-theme=dark] .stamp { filter: brightness(0) invert(1); }
 .stamp { width: clamp(130px, 16vw, 210px); aspect-ratio: 1; animation: sp 26s linear infinite; }
 .sh.c { align-items: center; gap: 1.5rem; }
 .sh .stamp { width: clamp(84px, 11vw, 150px); height: auto; flex: none; }
@@ -594,3 +596,33 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 @media(max-width: 1100px) { .gd.g4 { grid-template-columns: repeat(2, 1fr); } }
 @media(max-width: 860px) { .gd { grid-template-columns: repeat(2, 1fr); } }
 @media(max-width: 560px) { .gd, .gd.g4 { grid-template-columns: 1fr; } }
+
+/* ===== Headings: white → gray gradient fill, no stroke =====
+   Same block lives at the end of style.css. Covers every h1–h6 by tag (no .d class needed)
+   and the .role line under the name. !important so no earlier rule can bring back a solid fill or an outline.
+   Dark theme: white → gray. Light theme: the same idea mirrored (near-black → gray), since white would vanish on white. */
+:root{--g1:#0a0a0a;--g2:#585858}
+:root[data-theme=dark]{--g1:#fff;--g2:#a8a8a8}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1,h2,h3,h4,h5,h6,.role{
+    background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    -webkit-text-stroke:0!important;text-stroke:0!important;
+    text-shadow:none!important;paint-order:normal!important;
+    padding-block:.05em
+  }
+  /* tiles whose background flips on hover: the heading goes back to a solid colour */
+  .sv div:hover :is(h1,h2,h3,h4),.xt:hover :is(h1,h2,h3,h4),.wl li:hover :is(h1,h2,h3,h4),.about-card:hover :is(h1,h2,h3,h4){
+    background:none!important;-webkit-text-fill-color:currentColor!important
+  }
+}
+
+/* ===== Skills icons + Apps page ===== */
+.chips span { gap: .55rem; }
+.chips span .ic { width: 1.15em; height: 1.15em; }
+.chips span em { font-style: normal; }
+.tl .big { display: flex; align-items: center; gap: .6em; --sw: 2.3; }
+.tl .big .ic { width: .95em; height: .95em; }
+.ap-g { margin-top: clamp(2rem, 4vw, 3rem); }
+.xt.nx { pointer-events: none; }
