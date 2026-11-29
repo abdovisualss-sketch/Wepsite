@@ -567,15 +567,31 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 [lang=ar] .sub {
   font-size: 1.15rem;
 }
-/* ===== تظبيط اللوجو في الوضع الداكن ===== */
-.logo img {
+/* تحويل اللوجو لأبيض ناصع في الوضع الداكن بدقة عالية */
+.logo img,
+header .logo img,
+a.logo img {
   display: block;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
+  transition: filter 0.3s ease;
 }
 
-[data-theme=dark] .logo img,
-:root[data-theme=dark] .logo img {
-  filter: brightness(0) invert(1);
+/* تحويل اللوجو لأبيض ناصع في الوضع الداكن بدقة عالية */
+.logo img,
+header .logo img,
+a.logo img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+/* تطبيق الفلتر على الداكن بصورة شاملة */
+[data-theme="dark"] .logo img,
+[data-theme="dark"] header .logo img,
+:root[data-theme="dark"] .logo img {
+  filter: brightness(0) invert(1) !important;
 }
