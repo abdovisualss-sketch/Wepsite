@@ -1,46 +1,24 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-pl="en" data-alt="ar/apps.html">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Apps — Abdallah Mohamed</title>
   <meta name="description" content="Apps by Abdallah Mohamed. Busla (My Compass) is a focus, goals and daily-routine app for Android, Windows and the web, with more apps in the works.">
-  <link rel="canonical" href="https://abdovisuals.org/apps.html">
+  <link rel="canonical" href="https://abdovisuals.com/apps.html">
 
-  <script>
-    (function (h) {
-      h.classList.add('js');
-      try {
-        var t = localStorage.getItem('t');
-        if (!t) t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
-        h.dataset.theme = t;
-      } catch (e) {}
-
-      var l = null;
-      try {
-        l = localStorage.getItem('l');
-      } catch (e) {}
-
-      if (!l) l = /^ar/i.test(navigator.language || '') ? 'ar' : 'en';
-      h.lang = l;
-      h.dir = l == 'ar' ? 'rtl' : 'ltr';
-
-      setTimeout(function () {
-        window.__app || h.classList.remove('js');
-      }, 3500);
-    })(document.documentElement);
-  </script>
+  <script>(function(h){h.classList.add('js');try{var t=localStorage.getItem('t');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';h.dataset.theme=t}catch(e){}if(h.dataset.pl=='en'&&h.dataset.alt){var l=null;try{l=localStorage.getItem('l')}catch(e){}if(!l)l=/^ar/i.test(navigator.language||'')?'ar':'en';if(l=='ar'){location.replace(h.dataset.alt+location.hash);return}}setTimeout(function(){window.__app||h.classList.remove('js')},3500)})(document.documentElement)</script>
 
   <link rel="icon" href="assets/logo.png">
   <meta property="og:site_name" content="Abdallah Mohamed">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Apps — Abdallah Mohamed">
   <meta property="og:description" content="Apps by Abdallah Mohamed. Busla (My Compass) is a focus, goals and daily-routine app for Android, Windows and the web, with more apps in the works.">
-  <meta property="og:url" content="https://abdovisuals.org/apps.html">
-  <meta property="og:image" content="https://abdovisuals.org/assets/og-cover.jpg">
+  <meta property="og:url" content="https://abdovisuals.com/apps.html">
+  <meta property="og:image" content="https://abdovisuals.com/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Abdallah Mohamed, graphic designer: portfolio cover">
+  <meta property="og:image:alt" content="Abdallah Mohamed, brand identity designer: portfolio cover">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -451,7 +429,7 @@
       }
     }
   </style>
-</head>
+<link rel="alternate" hreflang="en" href="https://abdovisuals.com/apps.html"><link rel="alternate" hreflang="ar" href="https://abdovisuals.com/ar/apps.html"><link rel="alternate" hreflang="x-default" href="https://abdovisuals.com/apps.html"></head>
 
 <body class="pgx" data-pt-en="Apps" data-pt-ar="تطبيقاتي">
   <div id="pg"></div>
@@ -542,7 +520,7 @@
         <li><a href="services.html" data-ar="خدماتي">Services</a></li>
         <li><a href="work.html" data-ar="أعمالي">Work</a></li>
         <li><a href="guidelines.html" data-ar="أدلة الهوية">Guidelines</a></li>
-        <li><a href="apps.html" data-ar="تطبيقاتي" aria-current="page">Apps</a></li>
+        
         <li><a href="experience.html" data-ar="خبراتي">Experience</a></li>
         <li><a href="contact.html" data-ar="تواصل">Contact</a></li>
       </ul>
@@ -1077,7 +1055,7 @@
             </div>
           </a>
 
-          <a class="xt" href="https://abdovisuals.org/" target="_blank" rel="noopener noreferrer">
+          <a class="xt" href="https://abdovisuals.com/" target="_blank" rel="noopener noreferrer">
             <div class="xc">
               <svg class="ic xi" aria-hidden="true" focusable="false"><use href="#i-web" /></svg>
               <span class="xk" data-ar="ويب">Web</span>
@@ -1332,7 +1310,7 @@
   <footer>
     <div class="w">
       <span dir="ltr">© 2026 Abdallah Mohamed</span>
-      <div class="fs">
+      <div class="fs"><a href="mailto:contact@abdovisuals.com" data-ar="الإيميل">Email</a><a href="apps.html" data-ar="تطبيقاتي">Apps</a>
         <a href="https://wa.me/201024720951" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="https://www.behance.net/abdo_visuals" target="_blank" rel="noopener noreferrer">Behance</a>
         <a href="https://www.linkedin.com/in/abdo2visu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
