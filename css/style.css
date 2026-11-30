@@ -393,11 +393,15 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 .pk .hl { background: var(--ink); color: var(--bg); }
 .pk .hl .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 .pk .hl .btn:hover { background: transparent; color: var(--bg); }
+/* featured package has an inverted background, so its heading gradient is inverted too (otherwise it fades into the card) */
+.pk .hl { --g1: #fff; --g2: #a8a8a8; }
+:root[data-theme=dark] .pk .hl { --g1: #0a0a0a; --g2: #585858; }
 [lang=ar] .pk li, [lang=ar] .pk p { font-size: 1.1rem; }
 @media(max-width:860px) { .pk { grid-template-columns: 1fr; } .pk > div { border-inline-end: 0; border-bottom: 2px solid var(--ink); } .pk > div:last-child { border: 0; } }
 
 /* ===== Presentations (8:3 screens), Panorama for Arabic headings only ===== */
-@font-face { font-family: PN; src: url(../assets/fonts/NTPanoramaNaskh-Regular.woff) format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+/* Panorama has no usable digits (they render as blank gaps), so it covers everything except 0-9, Arabic-Indic and extended Arabic-Indic digits; those fall through to TJ. */
+@font-face { font-family: PN; src: url(../assets/fonts/NTPanoramaNaskh-Regular.woff) format("woff"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0000-002F, U+003A-065F, U+066A-06EF, U+06FA-10FFFF; }
 [lang=ar] :is(h1, h2, h3, .sg, .role) { font-family: PN, TJ, system-ui, sans-serif; font-weight: 400; }
 .scr.wd a { aspect-ratio: 8/3; }
 .vd { border: 2px solid var(--ink); background: #080b0c; aspect-ratio: 8/3; overflow: hidden; }
@@ -719,3 +723,38 @@ nav ul a:hover, nav ul a[aria-current=page] { text-decoration: none; background-
 #lb[open] { animation: mo-pop .35s var(--mo); }
 #lb[open]::backdrop { animation: mo-fade .35s ease; }
 @media (max-width: 860px) { nav.open ul { animation: mo-drop .3s var(--mo); } }
+
+/* ===== Scroll rail (js/main.js): a ball rolls down a thin line at the page edge, one tick per section ===== */
+#rl { --rb: 18px; position: fixed; z-index: 8; top: 96px; bottom: 40px; inset-inline-end: 14px; width: var(--rb); pointer-events: none; }
+#rl.off { display: none; }
+html.rl #pg { display: none; }
+#rl .ln, #rl .fl { position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+#rl .ln { bottom: 0; opacity: .16; }
+#rl .fl { height: 0; }
+#rl .tk { position: absolute; left: 0; width: 100%; height: 18px; margin-top: -9px; pointer-events: auto; }
+#rl .tk::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 2px; margin: -1px 0 0 -4px; background: var(--ink); opacity: .35; transition: width .25s, margin .25s, opacity .25s; }
+#rl .tk.pd::before { opacity: .9; }
+#rl .tk.on::before { width: 16px; margin-left: -8px; opacity: 1; }
+#rl .bl { position: absolute; left: 50%; top: 0; width: var(--rb); height: var(--rb); margin: calc(var(--rb) / -2) 0 0 calc(var(--rb) / -2); padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; pointer-events: auto; }
+#rl .bl:hover { background: none; color: var(--ink); }
+#rl .bo { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); transition: background .3s, box-shadow .3s; }
+
+/* hover / focus labels: tick = "01 Services", ball = what comes next */
+#rl .tk::after, #rl .bl::after { content: attr(data-t); position: absolute; top: 50%; inset-inline-end: calc(100% + 10px); translate: 0 -50%; padding: .2rem .75rem; border: 2px solid var(--ink); border-radius: 99px; background: var(--bg); color: var(--ink); font: 600 .7rem/1.5 var(--b); letter-spacing: .06em; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; pointer-events: none; }
+[lang=ar] #rl .tk::after, [lang=ar] #rl .bl::after { font-size: .8rem; letter-spacing: 0; }
+#rl .tk:hover::after, #rl .tk:focus-visible::after, #rl .bl:hover::after, #rl .bl:focus-visible::after { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+@keyframes rl-nudge { 0%, 100% { translate: 0 0; } 25% { translate: 0 10px; } 50% { translate: 0 0; } 75% { translate: 0 5px; } }
+@keyframes rl-pop { from { scale: 1.45; } }
+#rl .bl.nd .bo { animation: rl-nudge 1.4s ease-in-out; }
+#rl .bl.pp .bo { animation: rl-pop .45s cubic-bezier(.3, .7, .4, 1.4); }
+
+@media (max-width: 860px) {
+  #rl { --rb: 12px; inset-inline-end: 2px; }
+  #rl .tk::before { width: 6px; margin-left: -3px; }
+  #rl .tk.on::before { width: 12px; margin-left: -6px; }
+  #rl .ln, #rl .fl { width: 1.5px; margin-left: -.75px; }
+}
+@media (hover: none) { #rl .tk::after, #rl .bl::after { display: none; } }
+.lbo #rl { display: none; }
+@media print { #rl { display: none; } }

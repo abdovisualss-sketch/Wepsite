@@ -35,7 +35,8 @@ function menu(open){
 }
 
 lg.addEventListener('click',()=>{
-  if(PL&&ALT){put('l',PL=='ar'?'en':'ar');location.href=ALT+location.hash}
+  /* opened from disk (file://) a folder link like ../ or ar/ has no index to land on, so name the file */
+  if(PL&&ALT){put('l',PL=='ar'?'en':'ar');location.href=(location.protocol=='file:'&&/\/$/.test(ALT)?ALT+'index.html':ALT)+location.hash}
   else lang(h.lang=='ar'?'en':'ar',true);
 });
 th.addEventListener('click',()=>{
@@ -153,3 +154,86 @@ if(lb&&lb.showModal){
 }
 
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+
+/* ---- Scroll rail: a small ball rolls down a thin line at the page edge and stops at each numbered section ----
+   Hover a tick: its name. Hover the ball: what is next. Click either to go. At the top of the page the ball
+   gives a little nudge every few seconds, as if saying "come on". Pages with fewer than two sections get no rail. */
+try{(()=>{
+  const secs=$('section').filter(e=>!e.parentElement.closest('section')),n=secs.length;
+  if(n<2)return;
+  const S={
+    go:['Let’s go','يلا بينا'],
+    nx:['Next: ','يلا نشوف: '],
+    pg:['Next page: ','يلا على: '],
+    up:['Back to top','يلا نرجع فوق'],
+    sec:['Sections','الأقسام']
+  };
+  const L=k=>S[k][h.lang=='ar'?1:0];
+  const ttl=e=>{const t=e.querySelector('h1,h2');return((t?t.textContent:e.id)||'').replace(/\s+/g,' ').trim().slice(0,28)};
+  const rail=d.createElement('div');rail.id='rl';rail.setAttribute('role','navigation');
+  rail.innerHTML='<i class="ln"></i><i class="fl"></i>'
+    +secs.map((e,i)=>'<a class="tk" href="#'+e.id+'" style="top:'+i/(n-1)*100+'%"></a>').join('')
+    +'<button class="bl" type="button"><span class="bo"></span></button>';
+  d.body.append(rail);h.classList.add('rl');
+  const tk=[...rail.querySelectorAll('.tk')],bl=q('#rl .bl'),bo=q('#rl .bo'),fl=q('#rl .fl');
+
+  /* where the page is: which section, and how far between it and the next one (0..1 of the whole rail) */
+  function pos(){
+    const s=scrollY,mx=Math.max(0,h.scrollHeight-h.clientHeight);
+    const A=secs.map(e=>Math.min(Math.max(e.getBoundingClientRect().top+s-80,0),mx));
+    for(let k=1;k<n;k++)A[k]=Math.max(A[k],A[k-1]);
+    let i=0;while(i<n-1&&A[i+1]<=s+8)i++;
+    const sp=i<n-1?A[i+1]-A[i]:0,f=sp>0?Math.min(Math.max((s-A[i])/sp,0),1):0;
+    return{i,p:(i+f)/(n-1),mx};
+  }
+  /* what the ball does when clicked: next section, then next page, then back to the top */
+  function nxt(){
+    const{i}=pos();
+    if(i<n-1)return{t:(scrollY<40?L('go'):L('nx')+ttl(secs[i+1]))+' ↓',go:()=>secs[i+1].scrollIntoView({behavior:'smooth'})};
+    const A=$('#menu a'),p=A[A.findIndex(a=>a.getAttribute('aria-current')=='page')+1];
+    if(p)return{t:L('pg')+p.textContent.trim()+(h.dir=='rtl'?' ←':' →'),go:()=>{location.href=p.href}};
+    return{t:L('up')+' ↑',go:()=>scrollTo({top:0,behavior:'smooth'})};
+  }
+  const labels=()=>{
+    rail.setAttribute('aria-label',L('sec'));
+    tk.forEach((a,k)=>{const t=String(k+1).padStart(2,'0')+' '+ttl(secs[k]);a.dataset.t=t;a.setAttribute('aria-label',t)});
+    const x=nxt();bl.dataset.t=x.t;bl.setAttribute('aria-label',x.t);
+  };
+  const pop=()=>{bl.classList.remove('pp');void bl.offsetWidth;bl.classList.add('pp')};
+
+  let y=0,vy=0,raf=0,ci=-1;
+  function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+  function tick(){
+    raf=0;
+    const{i,p,mx}=pos(),t=p*rail.clientHeight;
+    rail.classList.toggle('off',mx<40);
+    if(calm)y=t;else{vy+=(t-y)*.14;vy*=.72;y+=vy}
+    const s=calm?0:Math.min(Math.abs(vy)*.04,.5);
+    bl.style.transform='translateY('+y+'px)';
+    bo.style.transform='scale('+(1-s*.5)+','+(1+s)+')';
+    fl.style.height=y+'px';
+    if(i!=ci){
+      tk.forEach((a,k)=>{a.classList.toggle('pd',k<i);a.classList.toggle('on',k==i)});
+      if(ci>=0&&!calm)pop();
+      ci=i;labels();
+    }
+    if(Math.abs(t-y)>.3||Math.abs(vy)>.05)wake();
+  }
+
+  tk.forEach((a,k)=>a.addEventListener('click',e=>{e.preventDefault();secs[k].scrollIntoView({behavior:'smooth'})}));
+  bl.addEventListener('click',()=>{if(!calm)pop();nxt().go()});
+  bl.addEventListener('animationend',()=>bl.classList.remove('nd','pp'));
+  rail.addEventListener('pointerover',labels);
+  rail.addEventListener('focusin',labels);
+  addEventListener('scroll',wake,{passive:true});
+  addEventListener('resize',wake);
+  addEventListener('load',wake);
+  setTimeout(wake,1200);
+  wake();
+
+  /* the invitation: while you are still at the very top, the ball dips twice every few seconds */
+  if(!calm){
+    const nd=()=>{if(scrollY<40){bl.classList.remove('nd');void bl.offsetWidth;bl.classList.add('nd')}};
+    setTimeout(()=>{nd();setInterval(nd,8000)},4000);
+  }
+})()}catch(err){}
