@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-pl="ar" data-alt="../apps.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>تطبيقاتي — عبدالله محمد</title>
+  <meta name="description" content="تطبيقات عبدالله محمد. بوصلتي تطبيق للتركيز والأهداف والروتين اليومي على أندرويد وويندوز والويب، ومعه تطبيقات أخرى قيد العمل.">
+  <link rel="canonical" href="https://abdovisuals.com/ar/apps.html">
+
+  <script>(function(h){h.classList.add('js');try{var t=localStorage.getItem('t');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';h.dataset.theme=t}catch(e){}if(h.dataset.pl=='en'&&h.dataset.alt){var l=null;try{l=localStorage.getItem('l')}catch(e){}if(!l)l=/^ar/i.test(navigator.language||'')?'ar':'en';if(l=='ar'){location.replace(h.dataset.alt+location.hash);return}}setTimeout(function(){window.__app||h.classList.remove('js')},3500)})(document.documentElement)</script>
+
+  <link rel="icon" href="../assets/logo.png">
+  <meta property="og:site_name" content="Abdallah Mohamed">
+  <meta property="og:locale" content="ar_AR"><meta property="og:type" content="website">
+  <meta property="og:title" content="تطبيقاتي — عبدالله محمد">
+  <meta property="og:description" content="تطبيقات عبدالله محمد. بوصلتي تطبيق للتركيز والأهداف والروتين اليومي على أندرويد وويندوز والويب، ومعه تطبيقات أخرى قيد العمل.">
+  <meta property="og:url" content="https://abdovisuals.com/ar/apps.html">
+  <meta property="og:image" content="https://abdovisuals.com/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abdallah Mohamed, brand identity designer: portfolio cover">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* Busla page only: Android screenshots inside phone mockups (scoped to #shots-android) */
+    #shots-android {
+      --pw: 200px;
+      --gap: clamp(.9rem, 2.2vw, 1.75rem);
+    }
+
+    .bmx-g + .bmx-g {
+      margin-top: clamp(2.6rem, 5vw, 4rem);
+    }
+
+    .bmx-g:first-child {
+      margin-top: 1.6rem;
+    }
+
+    .bmx-gh {
+      display: grid;
+      grid-template-columns: 3.4rem 1fr;
+      gap: 1rem;
+      align-items: baseline;
+      margin-bottom: 1.1rem;
+    }
+
+    .bmx-n {
+      font-size: .8rem;
+      letter-spacing: .2em;
+    }
+
+    .bmx-gh h4 {
+      font-size: clamp(1.3rem, 2.3vw, 2.1rem);
+    }
+
+    .bmx-gh p {
+      color: var(--mute);
+      max-width: 62ch;
+      margin-top: .55rem;
+    }
+
+    .bmx-st {
+      border: 2px solid var(--ink);
+      background-color: #fbf8e8;
+      background-image: radial-gradient(rgba(10, 10, 10, .15) 1px, transparent 1.4px);
+      background-size: 20px 20px;
+      padding: clamp(1.6rem, 4vw, 3.2rem) clamp(.9rem, 3vw, 2.6rem) clamp(1.2rem, 3vw, 2.4rem);
+    }
+
+    :root[data-theme=dark] .bmx-st {
+      background-color: #141414;
+      background-image: radial-gradient(rgba(255, 255, 255, .11) 1px, transparent 1.4px);
+    }
+
+    .bmx-row {
+      --n: var(--c);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2.2rem var(--gap);
+    }
+
+    .bmx-fig {
+      margin: 0;
+      flex: 0 0 min(var(--pw), calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)));
+    }
+
+    .bmx-fig:nth-child(even) {
+      margin-top: 1.8rem;
+    }
+
+    .bmx-ph {
+      position: relative;
+      display: block;
+      padding: 3.1%;
+      border-radius: 13% / 6.06%;
+      background: #101113;
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: inset 0 0 0 1.5px #3a3e44, 0 0 0 2px var(--ink), 0 22px 34px -20px rgba(0, 0, 0, .55);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .bmx-ph::before,
+    .bmx-ph::after {
+      content: "";
+      position: absolute;
+      right: -4px;
+      width: 4px;
+      background: #2b2e33;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .bmx-ph::before {
+      top: 22%;
+      height: 7.5%;
+    }
+
+    .bmx-ph::after {
+      top: 33%;
+      height: 13%;
+    }
+
+    .bmx-ph:hover,
+    .bmx-ph:focus-visible {
+      transform: translate(-3px, -3px);
+      box-shadow: inset 0 0 0 1.5px #3a3e44, 0 0 0 2px var(--ink), 7px 7px 0 2px var(--ink);
+    }
+
+    .bmx-ph:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 7px;
+    }
+
+    .bmx-sc {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 1080 / 2400;
+      border-radius: 10.55% / 4.75%;
+      background: #000;
+    }
+
+    .bmx-sc img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bmx-sc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(115deg, rgba(255, 255, 255, .075) 0, rgba(255, 255, 255, 0) 38%);
+    }
+
+    .bmx-sc::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 1.15%;
+      left: 50%;
+      width: 3.6%;
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #050506;
+      box-shadow: 0 0 0 1px #1d2024;
+    }
+
+    .bmx-fig figcaption {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-top: .95rem;
+      line-height: 1.4;
+    }
+
+    .bmx-fig figcaption b {
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .bmx-fig figcaption span {
+      font-size: .82rem;
+      color: var(--mute);
+      margin-top: .15rem;
+    }
+
+    [lang=ar] .bmx-n {
+      letter-spacing: 0;
+    }
+
+    [lang=ar] .bmx-gh h4 {
+      font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+    }
+
+    [lang=ar] .bmx-gh p {
+      font-size: 1.15rem;
+    }
+
+    [lang=ar] .bmx-fig figcaption b {
+      font-size: 1.1rem;
+    }
+
+    [lang=ar] .bmx-fig figcaption span {
+      font-size: 1.02rem;
+    }
+
+    @media (max-width: 860px) {
+      .bmx-row {
+        --n: 2;
+        gap: 1.6rem var(--gap);
+      }
+
+      .bmx-fig:nth-child(even) {
+        margin-top: 1.1rem;
+      }
+
+      .bmx-gh {
+        grid-template-columns: 3rem 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bmx-ph {
+        transition: none;
+      }
+    }
+
+    /* Busla identity (scoped to .bi; own variable names so the site's --bg/--fg never leak in) */
+    .bi {
+      display: grid;
+      gap: clamp(1.4rem, 3vw, 2.2rem);
+      margin-top: 1.5rem;
+    }
+
+    .bi-lead {
+      color: var(--mute);
+      max-width: 62ch;
+      margin-top: .6rem;
+    }
+
+    .bi-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1rem, 2.4vw, 1.75rem);
+    }
+
+    .bi figure {
+      margin: 0;
+    }
+
+    .bi-fr {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1280 / 742;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--bi-bg, #FFFFF3);
+      transition: background-color .35s;
+    }
+
+    .bi-sk {
+      background: #fefffe;
+    }
+
+    .bi-fr img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .bi-m {
+      display: block;
+      width: var(--w, 62%);
+      aspect-ratio: var(--ar);
+      background: var(--bi-fg, #FFFFF3);
+      -webkit-mask: var(--m) center/contain no-repeat;
+      mask: var(--m) center/contain no-repeat;
+      transition: background-color .35s;
+    }
+
+    .bi figcaption {
+      display: flex;
+      flex-direction: column;
+      padding-top: .85rem;
+      line-height: 1.4;
+    }
+
+    .bi figcaption b {
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .bi figcaption span {
+      font-size: .82rem;
+      color: var(--mute);
+      margin-top: .15rem;
+    }
+
+    .bi-pill {
+      justify-self: center;
+      display: flex;
+      background: hsl(0, 0%, 0%);
+      padding: clamp(8px, 1.5vw, 14px);
+      border-radius: 999px;
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+
+    .bi-pill button {
+      width: clamp(42px, 8.5vw, 64px);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--s);
+      cursor: pointer;
+      transition: box-shadow .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bi-pill button[aria-pressed=true] {
+      box-shadow: inset 0 0 0 5px #000;
+    }
+
+    .bi-pill button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .bi-ics {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: clamp(.8rem, 1.8vw, 1.3rem);
+    }
+
+    .bi-ic {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      border-radius: 22%;
+      background: var(--bi-bg);
+      box-shadow: 0 0 0 2px var(--ink);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .bi-ic .bi-m {
+      --w: 56%;
+    }
+
+    .bi-ics figure:hover .bi-ic {
+      transform: translate(-3px, -3px);
+      box-shadow: 0 0 0 2px var(--ink), 6px 6px 0 2px var(--ink);
+    }
+
+    .bi-ics figcaption {
+      align-items: center;
+      text-align: center;
+      padding-top: .7rem;
+    }
+
+    [lang=ar] .bi-lead {
+      font-size: 1.15rem;
+    }
+
+    [lang=ar] .bi figcaption b {
+      font-size: 1.1rem;
+    }
+
+    [lang=ar] .bi figcaption span {
+      font-size: 1.02rem;
+    }
+
+    @media (max-width: 860px) {
+      .bi-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .bi-ics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bi-fr,
+      .bi-m,
+      .bi-pill button,
+      .bi-ic {
+        transition: none;
+      }
+    }
+
+    /* Busla page only: Windows screenshots grid (scoped to #shots-windows) */
+    #shots-windows .scr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.9rem, 2.2vw, 1.75rem);
+      align-items: start;
+    }
+
+    #shots-windows .scr img {
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 900px) {
+      #shots-windows .scr {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      #shots-windows .scr {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<link rel="alternate" hreflang="en" href="https://abdovisuals.com/apps.html"><link rel="alternate" hreflang="ar" href="https://abdovisuals.com/ar/apps.html"><link rel="alternate" hreflang="x-default" href="https://abdovisuals.com/apps.html"></head>
+
+<body class="pgx" data-pt-en="Apps" data-pt-ar="تطبيقاتي">
+  <div id="pg"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-wa" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </symbol>
+      <symbol id="i-be" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M1.8 5.2h5.2a2.9 2.9 0 0 1 0 5.8H1.8zM1.8 11h5.9a3.4 3.4 0 0 1 0 6.8H1.8z" />
+          <path d="M13.2 14.2h7.6a3.8 3.8 0 1 0-1.1 3.1" stroke-linecap="round" />
+          <path d="M14.2 6.3h5.6" stroke-linecap="round" />
+        </g>
+      </symbol>
+      <symbol id="i-in" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5.2" />
+          <circle cx="12" cy="12" r="4.1" />
+        </g>
+        <circle cx="17.4" cy="6.6" r="1.25" fill="currentColor" />
+      </symbol>
+      <symbol id="i-fb" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+      </symbol>
+      <symbol id="i-pi" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+      </symbol>
+      <symbol id="i-ph" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </g>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M18 6 6 18M6 6l12 12" />
+      </symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6" />
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" style="stroke-width:var(--sw,2)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 7l-5 5 5 5" />
+          <path d="M16 7l5 5-5 5" />
+          <path d="M14 4l-4 16" />
+        </g>
+      </symbol>
+      <symbol id="i-mob" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6.5" y="2" width="11" height="20" rx="2.6" />
+          <path d="M10.5 18.5h3" />
+        </g>
+      </symbol>
+      <symbol id="i-web" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M2.5 12h19M12 2.5c2.6 2.6 4 5.8 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-5.8-4-9.5s1.4-6.9 4-9.5z" />
+        </g>
+      </symbol>
+      <symbol id="i-pc" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="3.5" width="19" height="13" rx="2" />
+          <path d="M8 21h8M12 16.5V21" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <nav>
+    <div class="w">
+      <a href="index.html" class="logo" aria-label="الرئيسية">
+        <img class="lg-l" src="../assets/logo.png" alt="Abdallah logo" width="44" height="44">
+        <img class="lg-d" src="../assets/logo-white-44.png" srcset="../assets/logo-white-44.png 1x, ../assets/logo-white-88.png 2x, ../assets/logo-white-132.png 3x" alt="" aria-hidden="true" width="44" height="44">
+      </a>
+
+      <ul id="menu">
+        <li><a href="about.html">من أنا</a></li>
+        <li><a href="services.html">خدماتي</a></li>
+        <li><a href="work.html">أعمالي</a></li>
+        <li><a href="guidelines.html">أدلة الهوية</a></li>
+        <li><a href="experiments.html">تجارب</a></li>
+        <li><a href="apps.html" aria-current="page">تطبيقاتي</a></li>
+        <li><a href="manzoor.html">منظور</a></li>
+        <li><a href="experience.html">خبراتي</a></li>
+        <li><a href="contact.html">تواصل</a></li>
+      </ul>
+
+      <div class="tb">
+        <a class="nc" href="https://wa.me/201024720951?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D9%83%D9%84%D9%85%D9%83%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" rel="noopener noreferrer">
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wa" /></svg>
+          <span>ابدأ مشروعك</span>
+        </a>
+        <button id="lg" type="button" lang="en" aria-label="Switch to English">EN</button>
+        <button id="th" type="button" aria-label="Switch to dark mode" aria-pressed="false">◐</button>
+        <button id="mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="top"></div>
+
+  <main>
+    <section id="apps">
+      <div class="w">
+        <div class="sh r">
+          <h1 class="d">تطبيقاتي</h1>
+          <span>01</span>
+        </div>
+
+        <p class="lead r">إلى جانب الهوية البصرية، أعمل على بناء تطبيقات. أبدأ من مشكلات أعيشها بنفسي، وأصمّم الواجهة بعين المصمّم، وأبنيها لتعمل على الأندرويد وويندوز والويب. «بوصلتي» أول تطبيقاتي، وغيره في الطريق.</p>
+
+        <div class="xg ap-g r">
+          <a class="xt" href="#bosalty">
+            <div class="xc">
+              <svg class="ic xi" aria-hidden="true" focusable="false"><use href="#i-mob" /></svg>
+              <span class="xk">تطبيق 01 · متاح الآن</span>
+              <h3 class="d">بوصلتي</h3>
+              <p>مهامك وجلسات التركيز وأهدافك وروتينك اليومي في مكان واحد، على الأندرويد وويندوز والويب.</p>
+              <span class="xm">شاهد التطبيق ↓</span>
+            </div>
+          </a>
+
+          <div class="xt nx">
+            <div class="xc">
+              <svg class="ic xi" aria-hidden="true" focusable="false"><use href="#i-code" /></svg>
+              <span class="xk">قيد العمل</span>
+              <h3 class="d">المزيد من التطبيقات</h3>
+              <p>أعمل حاليًا على تطبيقات جديدة، وسيظهر كل تطبيق هنا فور أن يصبح جاهزًا.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bosalty">
+      <div class="w">
+        <div class="sh r">
+          <h2 class="d">بوصلة</h2>
+          <span>02</span>
+        </div>
+
+        <p class="lead r">بوصلة تطبيق صنعته لنفسي: مكان واحد لمهامي وجلسات التركيز وأهدافي الشهرية وروتيني اليومي. بدأ كأداة صغيرة لسطح المكتب، وكبر ليصير تطبيقًا للأندرويد وويندوز والويب، كلها بحساب واحد.</p>
+
+        <div class="chips s r" style="margin-top:1.75rem">
+          <span>Flutter</span><span>Dart</span><span>Python</span><span>Supabase</span><span>Android</span><span>Windows</span><span>Web</span>
+        </div>
+
+        <h3 class="sg">الهوية البصرية</h3>
+        <p class="bi-lead r">شعار بدأ بسكتش بالقلم، وعلامة بوصلة، وبالتة من ستة ألوان تلبسها الهوية.</p>
+
+        <div class="bi r">
+          <div class="bi-pair">
+            <figure>
+              <div class="bi-fr bi-sk">
+                <img src="../assets/bosalty/identity-sketch.webp" alt="السكتش: البداية بقلم الرصاص." width="1280" height="742" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <b>السكتش</b>
+                <span>البداية بقلم الرصاص.</span>
+              </figcaption>
+            </figure>
+
+            <figure>
+              <div class="bi-fr" id="biS" style="--bi-bg:#A855F7;--bi-fg:#FFFFF3">
+                <span class="bi-m" style="--m:url(../assets/bosalty/identity-wordmark.webp);--ar:2.0082;--w:64%" role="img" aria-label="Busla wordmark"></span>
+              </div>
+              <figcaption>
+                <b>الشعار</b>
+                <span>اضغط على أي لون لتراه يتغيّر.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="bi-pill" dir="ltr" role="group" aria-label="Color palette">
+            <button type="button" style="--s:#F97315" data-bg="#F97315" data-fg="#FFFFF3" aria-label="Orange" aria-pressed="false"></button>
+            <button type="button" style="--s:#15B981" data-bg="#15B981" data-fg="#FFFFF3" aria-label="Green" aria-pressed="false"></button>
+            <button type="button" style="--s:#A855F7" data-bg="#A855F7" data-fg="#FFFFF3" aria-label="Purple" aria-pressed="true"></button>
+            <button type="button" style="--s:#3A82F6" data-bg="#3A82F6" data-fg="#FFFFF3" aria-label="Blue" aria-pressed="false"></button>
+            <button type="button" style="--s:#E14361" data-bg="#E14361" data-fg="#FFFFF3" aria-label="Red" aria-pressed="false"></button>
+            <button type="button" style="--s:#FFFFF3" data-bg="#FFFFF3" data-fg="#0a0a0a" aria-label="Cream" aria-pressed="false"></button>
+          </div>
+
+          <div class="bi-ics" dir="ltr">
+            <figure>
+              <div class="bi-ic" style="--bi-bg:#F97315">
+                <span class="bi-m" style="--m:url(../assets/bosalty/identity-mark.webp);--ar:1.0546;--bi-fg:#FFFFF3" role="img" aria-label="Busla mark in orange"></span>
+              </div>
+              <figcaption><b>برتقالي</b><span dir="ltr">#F97315</span></figcaption>
+            </figure>
+
+            <figure>
+              <div class="bi-ic" style="--bi-bg:#15B981">
+                <span class="bi-m" style="--m:url(../assets/bosalty/identity-mark.webp);--ar:1.0546;--bi-fg:#FFFFF3" role="img" aria-label="Busla mark in green"></span>
+              </div>
+              <figcaption><b>أخضر</b><span dir="ltr">#15B981</span></figcaption>
+            </figure>
+
+            <figure>
+              <div class="bi-ic" style="--bi-bg:#A855F7">
+                <span class="bi-m" style="--m:url(../assets/bosalty/identity-mark.webp);--ar:1.0546;--bi-fg:#FFFFF3" role="img" aria-label="Busla mark in purple"></span>
+              </div>
+              <figcaption><b>بنفسجي</b><span dir="ltr">#A855F7</span></figcaption>
+            </figure>
+
+            <figure>
+              <div class="bi-ic" style="--bi-bg:#3A82F6">
+                <span class="bi-m" style="--m:url(../assets/bosalty/identity-mark.webp);--ar:1.0546;--bi-fg:#FFFFF3" role="img" aria-label="Busla mark in blue"></span>
+              </div>
+              <figcaption><b>أزرق</b><span dir="ltr">#3A82F6</span></figcaption>
+            </figure>
+
+            <figure>
+              <div class="bi-ic" style="--bi-bg:#E14361">
+                <span class="bi-m" style="--m:url(../assets/bosalty/identity-mark.webp);--ar:1.0546;--bi-fg:#FFFFF3" role="img" aria-label="Busla mark in red"></span>
+              </div>
+              <figcaption><b>أحمر</b><span dir="ltr">#E14361</span></figcaption>
+            </figure>
+
+            <figure>
+              <div class="bi-ic" style="--bi-bg:#FFFFF3">
+                <span class="bi-m" style="--m:url(../assets/bosalty/identity-mark.webp);--ar:1.0546;--bi-fg:#0a0a0a" role="img" aria-label="Busla mark in cream"></span>
+              </div>
+              <figcaption><b>كريمي</b><span dir="ltr">#FFFFF3</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            var s = document.getElementById('biS');
+            var b = document.querySelectorAll('.bi-pill button');
+            b.forEach(function (x) {
+              x.addEventListener('click', function () {
+                s.style.setProperty('--bi-bg', x.dataset.bg);
+                s.style.setProperty('--bi-fg', x.dataset.fg);
+                b.forEach(function (y) {
+                  y.setAttribute('aria-pressed', y === x);
+                });
+              });
+            });
+          })();
+        </script>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="w">
+        <div class="sh r">
+          <h2 class="d">كيف بنيته</h2>
+          <span>03</span>
+        </div>
+
+        <ul class="wl r">
+          <li>
+            <span>01</span>
+            <h3 class="d">النسخة الأولى</h3>
+            <p>أداة لسطح المكتب لشغلي أنا: مهام مقسّمة على المشاريع، ومؤقت تركيز، وسجل للجلسات، وأهداف شهرية، ونقاط خبرة ومستويات وشارات تشجعني على الاستمرار.</p>
+            <span class="y">Python</span>
+          </li>
+          <li>
+            <span>02</span>
+            <h3 class="d">تصميمه</h3>
+            <p>أنا مصمم، فشكله كان مهمًا بقدر وظائفه: وضع فاتح وداكن، واختيار للون الأساسي، وتبديل كامل بين العربية والإنجليزية مع اتجاه كتابة صحيح من اليمين لليسار.</p>
+            <span class="y">Design</span>
+          </li>
+          <li>
+            <span>03</span>
+            <h3 class="d">الانتقال إلى فلاتر</h3>
+            <p>أعدت بناءه بفلاتر ليعمل على الأندرويد وويندوز والويب من كود واحد. سجّل دخولك فتتزامن المهام والأهداف والجلسات بين أجهزتك، أو استخدمه بدون حساب وبياناتك على الجهاز. وتقدر تصدّر نسخة احتياطية كملف JSON وتسترجعها في أي وقت.</p>
+            <span class="y">Flutter</span>
+          </li>
+          <li>
+            <span>04</span>
+            <h3 class="d">أبعد من التركيز</h3>
+            <p>أضفت ما أستخدمه كل يوم: إذاعة القرآن، وأذكار الصباح والمساء، وقارئ للمصحف، ومواقيت الصلاة حسب المدينة مع تذكيرات. وما أنهيه من أذكار وصفحات قرآن يظهر في السجل بجانب جلسات التركيز، مع عدّاد للأيام المتتالية.</p>
+            <span class="y">Daily life</span>
+          </li>
+          <li>
+            <span>05</span>
+            <h3 class="d">اللمسات الأخيرة</h3>
+            <p>جولة تعريفية عند أول تشغيل، ومشاريع تضيفها وتغيّر اسمها وصورتها وسطرًا تحتها، واختيار نغمة نهاية الجلسة، وتقرير شهري عن أداء الشهر.</p>
+            <span class="y">Polish</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faith">
+      <div class="w">
+        <div class="sh r">
+          <h2 class="d">القرآن والأذكار والمصحف</h2>
+          <span>04</span>
+        </div>
+
+        <div class="sv r">
+          <div>
+            <span>01</span>
+            <h3 class="d">إذاعة القرآن</h3>
+            <p>قائمة إذاعات مباشرة مرتبة بين الإذاعات الرسمية والقرّاء، وتستمر في التشغيل في الخلفية على موبايلك.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3 class="d">الأذكار</h3>
+            <p>قوائم الصباح والمساء والمفضلة، مع عدّاد لمس لكل ذكر يبدأ من جديد كل يوم. أضف أذكارك بنفسك، وفعّل تذكيرًا بعد الفجر والعصر بنصف ساعة.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3 class="d">المصحف</h3>
+            <p>نص المصحف كاملًا في 604 صفحة برواية حفص، مع فهرس بالسور والأجزاء والأحزاب، وعلامات مرجعية، وبحث لا يتأثر بالتشكيل. وتُحسب الصفحة مقروءة حين تبقى عليها، ويُسجَّل ما قرأته اليوم.</p>
+          </div>
+          <div>
+            <span>04</span>
+            <h3 class="d">مواقيت الصلاة</h3>
+            <p>شريط بمواقيت الصلاة الخمس لمدينتك أو لإحداثيات تحددها بنفسك، مع تذكير عند كل صلاة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="w">
+        <div class="sh r">
+          <h2 class="d">لقطات من التطبيق</h2>
+          <span>05</span>
+        </div>
+
+        <h3 class="sg" style="margin-top:0">أندرويد</h3>
+
+        <div class="cat" id="shots-android">
+          <div class="bmx-g r">
+            <header class="bmx-gh">
+              <span class="bmx-n">05.1</span>
+              <div>
+                <h4 class="d">التركيز والأهداف</h4>
+                <p>سجّل دخولك، وخطّط مهام يومك، وشغّل جلسة تركيز، وتابع شهرك.</p>
+              </div>
+            </header>
+
+            <div class="bmx-st">
+              <div class="bmx-row" style="--c:5">
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-01-full.webp" data-lb aria-label="تسجيل الدخول: زامن بحسابك أو تابع بدون حساب">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-01.webp" alt="تسجيل الدخول: زامن بحسابك أو تابع بدون حساب" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>تسجيل الدخول</b><span>زامن بحسابك أو تابع بدون حساب</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-02-full.webp" data-lb aria-label="إنشاء حساب: بريد وكلمة مرور وتتزامن بياناتك بين أجهزتك">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-02.webp" alt="إنشاء حساب: بريد وكلمة مرور وتتزامن بياناتك بين أجهزتك" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>إنشاء حساب</b><span>بريد وكلمة مرور وتتزامن بياناتك بين أجهزتك</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-03-full.webp" data-lb aria-label="التركيز: المهام والمشاريع ومؤقت الجلسة">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-03.webp" alt="التركيز: المهام والمشاريع ومؤقت الجلسة" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>التركيز</b><span>المهام والمشاريع ومؤقت الجلسة</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-04-full.webp" data-lb aria-label="السجل: الأيام المتتالية والجلسات والأذكار وصفحات القرآن">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-04.webp" alt="السجل: الأيام المتتالية والجلسات والأذكار وصفحات القرآن" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>السجل</b><span>الأيام المتتالية والجلسات والأذكار وصفحات القرآن</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-05-full.webp" data-lb aria-label="الأهداف: أهداف الشهر وتقرير الشهر">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-05.webp" alt="الأهداف: أهداف الشهر وتقرير الشهر" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>الأهداف</b><span>أهداف الشهر وتقرير الشهر</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="bmx-g r">
+            <header class="bmx-gh">
+              <span class="bmx-n">05.2</span>
+              <div>
+                <h4 class="d">الإذاعة والأذكار</h4>
+                <p>إذاعة القرآن مباشرة، وأذكار الصباح والمساء والمفضلة مع عدّاد لمس.</p>
+              </div>
+            </header>
+
+            <div class="bmx-st">
+              <div class="bmx-row" style="--c:4">
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-06-full.webp" data-lb aria-label="إذاعة القرآن: إذاعات مباشرة ومشغّل مدمج">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-06.webp" alt="إذاعة القرآن: إذاعات مباشرة ومشغّل مدمج" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>إذاعة القرآن</b><span>إذاعات مباشرة ومشغّل مدمج</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-07-full.webp" data-lb aria-label="أذكار الصباح: عدّاد لمس يبدأ من جديد كل يوم">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-07.webp" alt="أذكار الصباح: عدّاد لمس يبدأ من جديد كل يوم" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>أذكار الصباح</b><span>عدّاد لمس يبدأ من جديد كل يوم</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-08-full.webp" data-lb aria-label="أذكار المساء: ثيم بنفسجي خاص بالمساء">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-08.webp" alt="أذكار المساء: ثيم بنفسجي خاص بالمساء" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>أذكار المساء</b><span>ثيم بنفسجي خاص بالمساء</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-09-full.webp" data-lb aria-label="المفضلة: أذكارك المفضلة في قائمة واحدة">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-09.webp" alt="المفضلة: أذكارك المفضلة في قائمة واحدة" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>المفضلة</b><span>أذكارك المفضلة في قائمة واحدة</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="bmx-g r">
+            <header class="bmx-gh">
+              <span class="bmx-n">05.3</span>
+              <div>
+                <h4 class="d">المصحف</h4>
+                <p>نص المصحف كاملًا في 604 صفحة، مع فهرس بالسور والأجزاء والأحزاب.</p>
+              </div>
+            </header>
+
+            <div class="bmx-st">
+              <div class="bmx-row" style="--c:4">
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-10-full.webp" data-lb aria-label="السور: ابحث عن سورة بالاسم أو الرقم">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-10.webp" alt="السور: ابحث عن سورة بالاسم أو الرقم" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>السور</b><span>ابحث عن سورة بالاسم أو الرقم</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-11-full.webp" data-lb aria-label="الأجزاء: كل جزء مع موضع بدايته">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-11.webp" alt="الأجزاء: كل جزء مع موضع بدايته" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>الأجزاء</b><span>كل جزء مع موضع بدايته</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-12-full.webp" data-lb aria-label="الأحزاب: علامات الأرباع مع أرقام الصفحات">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-12.webp" alt="الأحزاب: علامات الأرباع مع أرقام الصفحات" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>الأحزاب</b><span>علامات الأرباع مع أرقام الصفحات</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-13-full.webp" data-lb aria-label="الصفحات: شبكة تنقلك إلى أي صفحة">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-13.webp" alt="الصفحات: شبكة تنقلك إلى أي صفحة" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>الصفحات</b><span>شبكة تنقلك إلى أي صفحة</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-14-full.webp" data-lb aria-label="العلامات: اضغط على أي آية أثناء القراءة لحفظها">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-14.webp" alt="العلامات: اضغط على أي آية أثناء القراءة لحفظها" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>العلامات</b><span>اضغط على أي آية أثناء القراءة لحفظها</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-15-full.webp" data-lb aria-label="البحث: ابحث في الآيات أو اكتب مرجعًا مثل 2:255">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-15.webp" alt="البحث: ابحث في الآيات أو اكتب مرجعًا مثل 2:255" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>البحث</b><span>ابحث في الآيات أو اكتب مرجعًا مثل 2:255</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-16-full.webp" data-lb aria-label="القارئ: قارئ مع سجل قراءة يومي">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-16.webp" alt="القارئ: قارئ مع سجل قراءة يومي" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>القارئ</b><span>قارئ مع سجل قراءة يومي</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="bmx-g r">
+            <header class="bmx-gh">
+              <span class="bmx-n">05.4</span>
+              <div>
+                <h4 class="d">الإعدادات</h4>
+                <p>الوضع واللغة واللون الأساسي والتذكيرات والمشاريع والنسخ الاحتياطي وأحجام الخطوط.</p>
+              </div>
+            </header>
+
+            <div class="bmx-st">
+              <div class="bmx-row" style="--c:4">
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-17-full.webp" data-lb aria-label="المظهر: الوضع الداكن واللغة واللون الأساسي">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-17.webp" alt="المظهر: الوضع الداكن واللغة واللون الأساسي" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>المظهر</b><span>الوضع الداكن واللغة واللون الأساسي</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-18-full.webp" data-lb aria-label="التركيز والمهام: مدد الجلسة السريعة وخيارات بطاقات المهام">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-18.webp" alt="التركيز والمهام: مدد الجلسة السريعة وخيارات بطاقات المهام" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>التركيز والمهام</b><span>مدد الجلسة السريعة وخيارات بطاقات المهام</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-19-full.webp" data-lb aria-label="التذكيرات: الصلاة والأذكار ونغمة الجلسة">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-19.webp" alt="التذكيرات: الصلاة والأذكار ونغمة الجلسة" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>التذكيرات</b><span>الصلاة والأذكار ونغمة الجلسة</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-20-full.webp" data-lb aria-label="المزيد: حجم الخط والمشاريع والنسخ الاحتياطي والحساب">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-20.webp" alt="المزيد: حجم الخط والمشاريع والنسخ الاحتياطي والحساب" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>المزيد</b><span>حجم الخط والمشاريع والنسخ الاحتياطي والحساب</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-21-full.webp" data-lb aria-label="المشاريع: أضف تصنيفات مشاريعك وغيّر أسماءها">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-21.webp" alt="المشاريع: أضف تصنيفات مشاريعك وغيّر أسماءها" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>المشاريع</b><span>أضف تصنيفات مشاريعك وغيّر أسماءها</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-22-full.webp" data-lb aria-label="تخصيص دقيق: أحجام الخطوط وتخطيط شاشة التركيز">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-22.webp" alt="تخصيص دقيق: أحجام الخطوط وتخطيط شاشة التركيز" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>تخصيص دقيق</b><span>أحجام الخطوط وتخطيط شاشة التركيز</span></figcaption>
+                </figure>
+
+                <figure class="bmx-fig">
+                  <a class="bmx-ph" href="../assets/bosalty/app-23-full.webp" data-lb aria-label="النسخ الاحتياطي: احفظ كملف JSON أو انسخ كنص أو استرجع">
+                    <span class="bmx-sc"><img src="../assets/bosalty/app-23.webp" alt="النسخ الاحتياطي: احفظ كملف JSON أو انسخ كنص أو استرجع" width="540" height="1200" loading="lazy" decoding="async"></span>
+                  </a>
+                  <figcaption><b>النسخ الاحتياطي</b><span>احفظ كملف JSON أو انسخ كنص أو استرجع</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sg">ويندوز</h3>
+
+        <div class="cat" id="shots-windows">
+          <div class="scr r">
+
+            <figure>
+              <a href="../assets/bosalty/windows-03.webp" data-lb aria-label="ويندوز: الأهداف: أهداف الشهر وتقرير الشهر">
+                <img src="../assets/bosalty/windows-03.webp" alt="ويندوز: الأهداف: أهداف الشهر وتقرير الشهر" width="1608" height="1095" loading="lazy" decoding="async" style="aspect-ratio:1608/1095">
+              </a>
+              <figcaption><b>ويندوز: الأهداف</b><span>أهداف الشهر وتقرير الشهر</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="../assets/bosalty/windows-04.webp" data-lb aria-label="ويندوز: إذاعة القرآن: إذاعات مباشرة ومقرئون ومشغّل مدمج">
+                <img src="../assets/bosalty/windows-04.webp" alt="ويندوز: إذاعة القرآن: إذاعات مباشرة ومقرئون ومشغّل مدمج" width="1601" height="1108" loading="lazy" decoding="async" style="aspect-ratio:1601/1108">
+              </a>
+              <figcaption><b>ويندوز: إذاعة القرآن</b><span>إذاعات مباشرة ومقرئون ومشغّل مدمج</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="../assets/bosalty/windows-05.webp" data-lb aria-label="ويندوز: أذكار الصباح: عدّاد لمس يبدأ من جديد كل يوم">
+                <img src="../assets/bosalty/windows-05.webp" alt="ويندوز: أذكار الصباح: عدّاد لمس يبدأ من جديد كل يوم" width="1592" height="1105" loading="lazy" decoding="async" style="aspect-ratio:1592/1105">
+              </a>
+              <figcaption><b>ويندوز: أذكار الصباح</b><span>عدّاد لمس يبدأ من جديد كل يوم</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="../assets/bosalty/windows-06.webp" data-lb aria-label="ويندوز: أذكار المساء: ثيم بنفسجي خاص بالمساء">
+                <img src="../assets/bosalty/windows-06.webp" alt="ويندوز: أذكار المساء: ثيم بنفسجي خاص بالمساء" width="1576" height="1114" loading="lazy" decoding="async" style="aspect-ratio:1576/1114">
+              </a>
+              <figcaption><b>ويندوز: أذكار المساء</b><span>ثيم بنفسجي خاص بالمساء</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="../assets/bosalty/windows-07.webp" data-lb aria-label="ويندوز: المفضلة: أذكارك المفضلة في قائمة واحدة">
+                <img src="../assets/bosalty/windows-07.webp" alt="ويندوز: المفضلة: أذكارك المفضلة في قائمة واحدة" width="1586" height="1097" loading="lazy" decoding="async" style="aspect-ratio:1586/1097">
+              </a>
+              <figcaption><b>ويندوز: المفضلة</b><span>أذكارك المفضلة في قائمة واحدة</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="../assets/bosalty/windows-09.webp" data-lb aria-label="ويندوز: الإعدادات: المظهر والتركيز ومواقيت الصلاة والتذكيرات">
+                <img src="../assets/bosalty/windows-09.webp" alt="ويندوز: الإعدادات: المظهر والتركيز ومواقيت الصلاة والتذكيرات" width="1643" height="1121" loading="lazy" decoding="async" style="aspect-ratio:1643/1121">
+              </a>
+              <figcaption><b>ويندوز: الإعدادات</b><span>المظهر والتركيز ومواقيت الصلاة والتذكيرات</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="w">
+        <div class="sh r">
+          <h2 class="d">حمّل التطبيق</h2>
+          <span>06</span>
+        </div>
+
+        <!-- TODO: put Bosalty.apk and Bosalty-Setup.exe in assets/downloads/ (or replace those two hrefs with direct links) -->
+        <div class="xg t3 r">
+          <a class="xt" href="../assets/downloads/Bosalty.apk" download="Busla.apk">
+            <div class="xc">
+              <svg class="ic xi" aria-hidden="true" focusable="false"><use href="#i-mob" /></svg>
+              <span class="xk">أندرويد</span>
+              <h3 class="d">بوصلتي للأندرويد</h3>
+              <p>ثبّت ملف الـ APK على موبايلك مباشرة.</p>
+              <span class="xm">حمّل الـ APK ←</span>
+            </div>
+          </a>
+
+          <a class="xt" href="https://abdovisuals.com/" target="_blank" rel="noopener noreferrer">
+            <div class="xc">
+              <svg class="ic xi" aria-hidden="true" focusable="false"><use href="#i-web" /></svg>
+              <span class="xk">ويب</span>
+              <h3 class="d">افتحه من المتصفح</h3>
+              <p>من غير تثبيت: سجّل دخولك واستخدمه من أي متصفح.</p>
+              <span class="xm">افتح التطبيق ←</span>
+            </div>
+          </a>
+
+          <a class="xt" href="../assets/downloads/Bosalty-Setup.exe" download="Busla-Setup.exe">
+            <div class="xc">
+              <svg class="ic xi" aria-hidden="true" focusable="false"><use href="#i-pc" /></svg>
+              <span class="xk">كمبيوتر · ويندوز</span>
+              <h3 class="d">بوصلتي للكمبيوتر</h3>
+              <p>تطبيق سطح مكتب لويندوز، بنفس حسابك ومزامنتك.</p>
+              <span class="xm">حمّل لويندوز ←</span>
+            </div>
+          </a>
+        </div>
+
+        <h3 class="sg r">التثبيت خطوة بخطوة</h3>
+
+        <h4 class="gp r">
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mob" /></svg>
+          <span>أندرويد</span>
+        </h4>
+
+        <ol class="gd r">
+          <li>
+            <figure class="gf">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false" style="direction:ltr">
+                <rect width="400" height="300" fill="#dde1e5" />
+                <rect x="104" y="6" width="192" height="292" rx="28" fill="#15171a" />
+                <rect x="113" y="15" width="174" height="274" rx="20" fill="#fff" />
+                <circle cx="200" cy="28" r="4.5" fill="#15171a" />
+                <rect x="170" y="278" width="60" height="4" rx="2" fill="#15171a" />
+                <rect x="124" y="42" width="152" height="22" rx="11" fill="#eef0f2" />
+                <text x="200" y="57" text-anchor="middle" font-size="10" font-weight="400" fill="#5c636b">abdovisuals.org</text>
+                <rect x="124" y="76" width="152" height="170" fill="#fff" stroke="#15171a" stroke-width="2" />
+                <rect x="190" y="88" width="20" height="34" rx="5" fill="none" stroke="#15171a" stroke-width="2.2" />
+                <rect x="196" y="115" width="8" height="2.5" rx="1.2" fill="#15171a" />
+                <text x="200" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#15171a">بوصلتي للأندرويد</text>
+                <rect x="142" y="156" width="116" height="5" rx="2.5" fill="#d5d9dd" />
+                <rect x="158" y="167" width="84" height="5" rx="2.5" fill="#d5d9dd" />
+                <rect x="140" y="196" width="120" height="30" fill="#15171a" />
+                <text x="200" y="215" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">حمّل الـ APK ←</text>
+                <rect x="132" y="189" width="136" height="44" rx="6" fill="none" stroke="#ff3d2e" stroke-width="3.5" />
+                <circle cx="268" cy="238" r="13" fill="#ff3d2e" fill-opacity=".25" stroke="#ff3d2e" stroke-width="2" />
+                <circle cx="268" cy="238" r="4.5" fill="#ff3d2e" />
+              </svg>
+            </figure>
+            <div class="gt">
+              <span class="gn">1</span>
+              <h4>حمّل ملف الـ APK</h4>
+              <p>اضغط «حمّل الـ APK» فوق، وهيتحفظ الملف في التنزيلات.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure class="gf">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false" style="direction:ltr">
+                <rect width="400" height="300" fill="#dde1e5" />
+                <rect x="104" y="6" width="192" height="292" rx="28" fill="#15171a" />
+                <rect x="113" y="15" width="174" height="274" rx="20" fill="#fff" />
+                <circle cx="200" cy="28" r="4.5" fill="#15171a" />
+                <rect x="170" y="278" width="60" height="4" rx="2" fill="#15171a" />
+                <text x="200" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#15171a">تثبيت تطبيقات غير معروفة</text>
+                <rect x="124" y="72" width="152" height="1.5" fill="#d5d9dd" />
+                <circle cx="200" cy="108" r="17" fill="#c9ced3" />
+                <circle cx="200" cy="108" r="7" fill="#fff" />
+                <circle cx="200" cy="108" r="3.2" fill="#8a9199" />
+                <text x="200" y="144" text-anchor="middle" font-size="12" font-weight="600" fill="#15171a">Chrome</text>
+                <text x="200" y="176" text-anchor="middle" font-size="10.5" font-weight="400" fill="#5c636b">السماح من هذا المصدر</text>
+                <rect x="176" y="190" width="48" height="26" rx="13" fill="#15171a" />
+                <circle cx="211" cy="203" r="10" fill="#fff" />
+                <rect x="140" y="236" width="120" height="5" rx="2.5" fill="#e3e6e9" />
+                <rect x="156" y="247" width="88" height="5" rx="2.5" fill="#e3e6e9" />
+                <rect x="168" y="183" width="64" height="40" rx="20" fill="none" stroke="#ff3d2e" stroke-width="3.5" />
+                <circle cx="222" cy="224" r="13" fill="#ff3d2e" fill-opacity=".25" stroke="#ff3d2e" stroke-width="2" />
+                <circle cx="222" cy="224" r="4.5" fill="#ff3d2e" />
+              </svg>
+            </figure>
+            <div class="gt">
+              <span class="gn">2</span>
+              <h4>اسمح للمتصفح بالتثبيت</h4>
+              <p>لو الموبايل سألك، فعّل «السماح من هذا المصدر» للمتصفح.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure class="gf">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false" style="direction:ltr">
+                <rect width="400" height="300" fill="#dde1e5" />
+                <rect x="104" y="6" width="192" height="292" rx="28" fill="#15171a" />
+                <rect x="113" y="15" width="174" height="274" rx="20" fill="#bfc5ca" />
+                <circle cx="200" cy="28" r="4.5" fill="#15171a" />
+                <rect x="170" y="278" width="60" height="4" rx="2" fill="#15171a" />
+                <rect x="124" y="64" width="152" height="186" rx="16" fill="#fff" />
+                <rect x="180" y="80" width="40" height="40" rx="10" fill="#15171a" />
+                <circle cx="200" cy="100" r="12" fill="none" stroke="#fff" stroke-width="2.2" />
+                <path d="M200 92.56 L203.36 100 L200 107.44 L196.64 100Z" fill="#fff" />
+                <text x="200" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#15171a">Busla</text>
+                <text x="200" y="164" text-anchor="middle" font-size="11" font-weight="400" fill="#5c636b">تثبيت هذا التطبيق؟</text>
+                <rect x="142" y="178" width="116" height="4" rx="2" fill="#e3e6e9" />
+                <rect x="156" y="188" width="88" height="4" rx="2" fill="#e3e6e9" />
+                <text x="166" y="232" text-anchor="middle" font-size="11" font-weight="600" fill="#5c636b">إلغاء</text>
+                <rect x="204" y="216" width="58" height="28" rx="14" fill="#15171a" />
+                <text x="233" y="234" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">تثبيت</text>
+                <rect x="198" y="210" width="70" height="40" rx="20" fill="none" stroke="#ff3d2e" stroke-width="3.5" />
+                <circle cx="270" cy="250" r="13" fill="#ff3d2e" fill-opacity=".25" stroke="#ff3d2e" stroke-width="2" />
+                <circle cx="270" cy="250" r="4.5" fill="#ff3d2e" />
+              </svg>
+            </figure>
+            <div class="gt">
+              <span class="gn">3</span>
+              <h4>افتح الملف واضغط تثبيت</h4>
+              <p>افتح Busla.apk من التنزيلات، واضغط تثبيت ثم فتح.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h4 class="gp r">
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pc" /></svg>
+          <span>كمبيوتر · ويندوز</span>
+        </h4>
+
+        <ol class="gd r">
+          <li>
+            <figure class="gf">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false" style="direction:ltr">
+                <rect width="400" height="300" fill="#dde1e5" />
+                <rect x="16" y="18" width="368" height="264" fill="#fff" stroke="#15171a" stroke-width="2" />
+                <rect x="17" y="19" width="366" height="24" fill="#eef0f2" />
+                <text x="28" y="35" text-anchor="start" font-size="11" font-weight="600" fill="#3b4148">Downloads</text>
+                <rect x="328" y="29" width="9" height="2" fill="#5c636b" />
+                <rect x="346" y="26" width="8" height="8" fill="none" stroke="#5c636b" stroke-width="1.6" />
+                <path d="M364 26 l8 8 m0 -8 l-8 8" stroke="#5c636b" stroke-width="1.6" />
+                <rect x="34" y="58" width="15" height="14" rx="2" fill="#c9ced3" />
+                <text x="58" y="70" text-anchor="start" font-size="12" font-weight="400" fill="#8a9199">report.pdf</text>
+                <rect x="34" y="86" width="15" height="14" rx="2" fill="#c9ced3" />
+                <text x="58" y="98" text-anchor="start" font-size="12" font-weight="400" fill="#8a9199">photo.jpg</text>
+                <rect x="24" y="108" width="352" height="26" fill="#cce4f7" />
+                <rect x="34" y="112" width="18" height="18" rx="4" fill="#15171a" />
+                <circle cx="43" cy="121" r="5.6" fill="none" stroke="#fff" stroke-width="2.2" />
+                <path d="M43 117.528 L44.568 121 L43 124.472 L41.432 121Z" fill="#fff" />
+                <text x="58" y="126" text-anchor="start" font-size="12" font-weight="700" fill="#15171a">Busla-Setup.exe</text>
+                <rect x="34" y="142" width="15" height="14" rx="2" fill="#c9ced3" />
+                <text x="58" y="154" text-anchor="start" font-size="12" font-weight="400" fill="#8a9199">notes.txt</text>
+                <rect x="22" y="106" width="356" height="30" rx="3" fill="none" stroke="#ff3d2e" stroke-width="3.5" />
+                <circle cx="250" cy="125" r="22" fill="none" stroke="#ff3d2e" stroke-width="2" stroke-opacity=".45" />
+                <circle cx="250" cy="125" r="13" fill="#ff3d2e" fill-opacity=".25" stroke="#ff3d2e" stroke-width="2" />
+                <circle cx="250" cy="125" r="4.5" fill="#ff3d2e" />
+                <text x="200" y="252" text-anchor="middle" font-size="11" font-weight="600" fill="#5c636b">اضغط مرتين</text>
+              </svg>
+            </figure>
+            <div class="gt">
+              <span class="gn">1</span>
+              <h4>شغّل ملف التثبيت</h4>
+              <p>افتح التنزيلات وانقر مرتين على Busla-Setup.exe.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure class="gf">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false" style="direction:ltr">
+                <rect width="400" height="300" fill="#dde1e5" />
+                <rect x="40" y="22" width="320" height="256" fill="#fff" stroke="#15171a" stroke-width="2" />
+                <rect x="41" y="23" width="318" height="54" fill="#0067c0" />
+                <text x="200" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Windows protected your PC</text>
+                <rect x="62" y="94" width="276" height="6" rx="3" fill="#d5d9dd" />
+                <rect x="62" y="108" width="276" height="6" rx="3" fill="#d5d9dd" />
+                <rect x="62" y="122" width="190" height="6" rx="3" fill="#d5d9dd" />
+                <text x="200" y="168" text-anchor="middle" font-size="14" font-weight="600" fill="#0067c0" text-decoration="underline">More info</text>
+                <rect x="248" y="236" width="86" height="28" fill="#eef0f2" stroke="#8a9199" stroke-width="1.5" />
+                <text x="291" y="254" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15171a">Don't run</text>
+                <rect x="150" y="148" width="100" height="28" rx="4" fill="none" stroke="#ff3d2e" stroke-width="3.5" />
+                <circle cx="256" cy="182" r="13" fill="#ff3d2e" fill-opacity=".25" stroke="#ff3d2e" stroke-width="2" />
+                <circle cx="256" cy="182" r="4.5" fill="#ff3d2e" />
+              </svg>
+            </figure>
+            <div class="gt">
+              <span class="gn">2</span>
+              <h4>اضغط More info</h4>
+              <p>لو ظهر تحذير SmartScreen لأن التطبيق غير موقّع، اضغط More info.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure class="gf">
+              <svg viewBox="0 0 400 300" aria-hidden="true" focusable="false" style="direction:ltr">
+                <rect width="400" height="300" fill="#dde1e5" />
+                <rect x="40" y="22" width="320" height="256" fill="#fff" stroke="#15171a" stroke-width="2" />
+                <rect x="41" y="23" width="318" height="54" fill="#0067c0" />
+                <text x="200" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Windows protected your PC</text>
+                <text x="62" y="104" text-anchor="start" font-size="12" font-weight="600" fill="#15171a">App: Busla-Setup.exe</text>
+                <text x="62" y="128" text-anchor="start" font-size="12" font-weight="400" fill="#5c636b">Publisher: Unknown publisher</text>
+                <rect x="62" y="146" width="276" height="6" rx="3" fill="#d5d9dd" />
+                <rect x="62" y="160" width="190" height="6" rx="3" fill="#d5d9dd" />
+                <rect x="62" y="236" width="104" height="28" fill="#0067c0" />
+                <text x="114" y="254" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">Run anyway</text>
+                <rect x="248" y="236" width="86" height="28" fill="#eef0f2" stroke="#8a9199" stroke-width="1.5" />
+                <text x="291" y="254" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15171a">Don't run</text>
+                <rect x="56" y="230" width="116" height="40" rx="4" fill="none" stroke="#ff3d2e" stroke-width="3.5" />
+                <circle cx="170" cy="268" r="13" fill="#ff3d2e" fill-opacity=".25" stroke="#ff3d2e" stroke-width="2" />
+                <circle cx="170" cy="268" r="4.5" fill="#ff3d2e" />
+              </svg>
+            </figure>
+            <div class="gt">
+              <span class="gn">3</span>
+              <h4>ثم Run anyway</h4>
+              <p>اضغط Run anyway وهتفتح نافذة التثبيت.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure class="gf">
+              <img src="../assets/bosalty/setup-01.webp" alt="Busla Windows setup: desktop shortcut option" width="700" height="525" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+            </figure>
+            <div class="gt">
+              <span class="gn">4</span>
+              <h4>اختر اختصار سطح المكتب</h4>
+              <p>لو عايز اختصار على سطح المكتب فعّل «Create a desktop shortcut» وبعدها اضغط Next.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure class="gf">
+              <img src="../assets/bosalty/setup-02.webp" alt="Busla Windows setup: installation progress" width="700" height="525" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+            </figure>
+            <div class="gt">
+              <span class="gn">5</span>
+              <h4>اضغط Install</h4>
+              <p>اضغط Install وانتظر لحد ما يخلّص التثبيت.</p>
+            </div>
+          </li>
+
+          <li>
+            <figure class="gf">
+              <img src="../assets/bosalty/setup-03.webp" alt="Busla Windows setup: finish installation" width="700" height="525" loading="lazy" decoding="async" style="display:block;width:100%;height:auto">
+            </figure>
+            <div class="gt">
+              <span class="gn">6</span>
+              <h4>اضغط Finish</h4>
+              <p>اترك «Launch Busla» مفعّلة واضغط Finish وهيفتح بوصلتي.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w">
+      <span dir="ltr">© 2026 Abdallah Mohamed</span>
+      <div class="fs"><a href="mailto:contact@abdovisuals.com">الإيميل</a><a href="apps.html">تطبيقاتي</a>
+        <a href="https://wa.me/201024720951" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.behance.net/abdo_visuals" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="https://www.linkedin.com/in/abdo2visu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/abdo_visualss/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <a href="#top">للأعلى ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="lb" aria-label="عارض المشاريع">
+    <div class="lbt">
+      <span class="n" aria-live="polite"></span>
+      <button type="button" class="lbc">
+        <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x" /></svg>
+        <span>إغلاق</span>
+      </button>
+    </div>
+    <div class="lbs"><img alt=""></div>
+    <div class="lbf">
+      <figcaption><b></b><span></span></figcaption>
+      <div class="lbb">
+        <button type="button" class="lbp">
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-prev" /></svg>
+          <span class="sr">السابق</span>
+        </button>
+        <button type="button" class="lbn">
+          <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-next" /></svg>
+          <span class="sr">التالي</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
