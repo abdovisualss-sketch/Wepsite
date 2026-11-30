@@ -5,6 +5,7 @@
 @font-face { font-family: TJ; src: url(../assets/fonts/Tajarib-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: TJ; src: url(../assets/fonts/Tajarib-Black.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
 
+
 :root {
   --bg: #fff;
   --ink: #0a0a0a;
