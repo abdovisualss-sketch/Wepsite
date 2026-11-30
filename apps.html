@@ -425,6 +425,31 @@
         transition: none;
       }
     }
+
+    /* Busla page only: Windows screenshots grid (scoped to #shots-windows) */
+    #shots-windows .scr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.9rem, 2.2vw, 1.75rem);
+      align-items: start;
+    }
+
+    #shots-windows .scr img {
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 900px) {
+      #shots-windows .scr {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      #shots-windows .scr {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -986,18 +1011,47 @@
 
         <div class="cat" id="shots-windows">
           <div class="scr r">
+
             <figure>
-              <a href="assets/bosalty/windows-01.webp" data-lb aria-label="Busla on Windows: Focus">
-                <img src="assets/bosalty/windows-01.webp" alt="Busla on Windows: Focus" width="1280" height="720" loading="lazy" decoding="async">
+              <a href="assets/bosalty/windows-03.webp" data-lb aria-label="Busla on Windows: Goals">
+                <img src="assets/bosalty/windows-03.webp" alt="Busla on Windows: Goals" width="1608" height="1095" loading="lazy" decoding="async" style="aspect-ratio:1608/1095">
               </a>
-              <figcaption><b data-ar="ويندوز: التركيز">Windows: Focus</b><span data-ar="تخطيط عريض مع شريط جانبي">Wide layout with side navigation</span></figcaption>
+              <figcaption><b data-ar="ويندوز: الأهداف">Windows: Goals</b><span data-ar="أهداف الشهر وتقرير الشهر">Monthly goals and the month report</span></figcaption>
             </figure>
 
             <figure>
-              <a href="assets/bosalty/windows-02.webp" data-lb aria-label="Busla on Windows: History">
-                <img src="assets/bosalty/windows-02.webp" alt="Busla on Windows: History" width="1280" height="720" loading="lazy" decoding="async">
+              <a href="assets/bosalty/windows-04.webp" data-lb aria-label="Busla on Windows: Quran radio">
+                <img src="assets/bosalty/windows-04.webp" alt="Busla on Windows: Quran radio" width="1601" height="1108" loading="lazy" decoding="async" style="aspect-ratio:1601/1108">
               </a>
-              <figcaption><b data-ar="ويندوز: السجل">Windows: History</b><span data-ar="الأيام المتتالية والجلسات وسجل العبادات">Streak, sessions and worship log</span></figcaption>
+              <figcaption><b data-ar="ويندوز: إذاعة القرآن">Windows: Quran radio</b><span data-ar="إذاعات مباشرة ومقرئون ومشغّل مدمج">Live stations, reciters and a built-in player</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="assets/bosalty/windows-05.webp" data-lb aria-label="Busla on Windows: Morning adhkar">
+                <img src="assets/bosalty/windows-05.webp" alt="Busla on Windows: Morning adhkar" width="1592" height="1105" loading="lazy" decoding="async" style="aspect-ratio:1592/1105">
+              </a>
+              <figcaption><b data-ar="ويندوز: أذكار الصباح">Windows: Morning adhkar</b><span data-ar="عدّاد لمس يبدأ من جديد كل يوم">A tap counter that resets daily</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="assets/bosalty/windows-06.webp" data-lb aria-label="Busla on Windows: Evening adhkar">
+                <img src="assets/bosalty/windows-06.webp" alt="Busla on Windows: Evening adhkar" width="1576" height="1114" loading="lazy" decoding="async" style="aspect-ratio:1576/1114">
+              </a>
+              <figcaption><b data-ar="ويندوز: أذكار المساء">Windows: Evening adhkar</b><span data-ar="ثيم بنفسجي خاص بالمساء">Its own violet theme for the evening</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="assets/bosalty/windows-07.webp" data-lb aria-label="Busla on Windows: Favorites">
+                <img src="assets/bosalty/windows-07.webp" alt="Busla on Windows: Favorites" width="1586" height="1097" loading="lazy" decoding="async" style="aspect-ratio:1586/1097">
+              </a>
+              <figcaption><b data-ar="ويندوز: المفضلة">Windows: Favorites</b><span data-ar="أذكارك المفضلة في قائمة واحدة">Your favorite adhkar in one list</span></figcaption>
+            </figure>
+
+            <figure>
+              <a href="assets/bosalty/windows-09.webp" data-lb aria-label="Busla on Windows: Settings">
+                <img src="assets/bosalty/windows-09.webp" alt="Busla on Windows: Settings" width="1643" height="1121" loading="lazy" decoding="async" style="aspect-ratio:1643/1121">
+              </a>
+              <figcaption><b data-ar="ويندوز: الإعدادات">Windows: Settings</b><span data-ar="المظهر والتركيز ومواقيت الصلاة والتذكيرات">Appearance, focus, prayer times and reminders</span></figcaption>
             </figure>
           </div>
         </div>
