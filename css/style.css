@@ -759,3 +759,9 @@ html.rl #pg { display: none; }
 @media (hover: none) { #rl .tk::after, #rl .bl::after { display: none; } }
 .lbo #rl { display: none; }
 @media print { #rl { display: none; } }
+
+
+/* home: link under "Worked with" */
+.pfg .pl { display: inline-block; margin-top: .7rem; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.pfg .pl:hover { text-decoration-thickness: 2px; }
+[lang=ar] .pfg .pl { font-size: 1.05rem; }
