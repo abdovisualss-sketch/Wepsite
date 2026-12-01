@@ -49,7 +49,7 @@ th.addEventListener('click',()=>{
 mn.addEventListener('click',()=>menu(!nv.classList.contains('open')));
 $('#menu a').forEach(a=>a.addEventListener('click',()=>menu(false)));
 
-theme(get('t')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+theme(get('t')||'light');
 lang(PL||get('l')||(/^ar/i.test(navigator.language||'')?'ar':'en'));
 
 /* ---- Motion: things arrive as you scroll, one after another ---- */

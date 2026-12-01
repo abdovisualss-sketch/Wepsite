@@ -9,18 +9,18 @@
 .nfx-s.on{opacity:1}
 .nfx-s.nt,.nfx-s.nt *{transition:none!important}
 
-.nfx-p{position:absolute;inset:0;border-radius:999px;background:#111;transform:scale(.85);
+.nfx-p{position:absolute;inset:0;border-radius:999px;background:#d91d2a;transform:scale(.85);
   transition:transform .35s cubic-bezier(.34,1.6,.5,1)}
 .nfx-s.on .nfx-p{transform:none}
 .nfx-s.go .nfx-p{animation:nfxs .3s ease}
 @keyframes nfxs{40%{transform:scale(.93,.86)}70%{transform:scale(1.04,1.08)}}
-html[data-theme=dark] .nfx-p{background:#f2f2f2}
+html[data-theme=dark] .nfx-p{background:#d91d2a}
 
 /* links sit above the pill; the link on the pill flips its text color */
 .nfx-on #menu{position:relative}
 .nfx-on #menu a{position:relative;z-index:1;transition:color .25s}
-.nfx-on #menu a.nfx-hit{color:#fff!important}
-html[data-theme=dark].nfx-on #menu a.nfx-hit{color:#0a0a0a!important}
+.nfx-on #menu a.nfx-hit{color:#fffdf5!important}
+html[data-theme=dark].nfx-on #menu a.nfx-hit{color:#fffdf5!important}
 
 /* soft cross-fade between pages (Chrome, Edge, Safari; ignored elsewhere) */
 @media (prefers-reduced-motion:no-preference){

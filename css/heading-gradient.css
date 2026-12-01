@@ -1,20 +1,20 @@
 /* ==========================================================================
-   Headings: white -> gray gradient fill, no stroke
+   Headings: red gradient fill (CV red), no stroke
    Same block lives at the end of style.css. Covers every h1-h6 by tag
    (no .d class needed) and the .role line under the name. !important so no
    earlier rule can bring back a solid fill or an outline.
-   Dark theme: white -> gray. Light theme: the same idea mirrored
-   (near-black -> gray), since white would vanish on white.
+   Light theme (cream surface): bright red -> deep red. Dark theme
+   (rich-black surface): lighter red -> red, so it keeps its contrast.
    ========================================================================== */
 
 :root {
-  --g1: #0a0a0a;
-  --g2: #272727;
+  --g1: #e0202b;
+  --g2: #a8111d;
 }
 
 :root[data-theme="dark"] {
-  --g1: #fff;
-  --g2: #e0e0e0;
+  --g1: #ff5a60;
+  --g2: #ee2b33;
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {

@@ -11,7 +11,7 @@
       h.classList.add('js');
       try {
         var t = localStorage.getItem('t');
-        if (!t) t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+        if (!t) t = 'light';
         h.dataset.theme = t;
       } catch (e) {}
       var l = null;

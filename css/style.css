@@ -7,16 +7,19 @@
 
 
 :root {
-  --bg: #fff;
-  --ink: #0a0a0a;
-  --mute: #6b6b6b;
+  /* Palette taken from the CV: cream #fdfbed, red #d91d2a, rich black #231f20 */
+  --bg: #fdfbed;
+  --ink: #231f20;
+  --mute: #6a625e;
+  --red: #d91d2a;
+  --paper: #fffdf5;
   --d: 'Archivo Black', Impact, sans-serif;
   --b: Poppins, system-ui, sans-serif;
 }
 :root[data-theme=dark] {
-  --bg: #0a0a0a;
-  --ink: #f3f3f0;
-  --mute: #9b9b9b;
+  --bg: #231f20;
+  --ink: #fdfbed;
+  --mute: #a69e97;
 }
 [lang=ar] {
   --d: TJ, system-ui, sans-serif;
@@ -62,14 +65,14 @@ button:hover { background: var(--ink); color: var(--bg); }
 .stamp { width: clamp(130px, 16vw, 210px); aspect-ratio: 1; animation: sp 26s linear infinite; }
 .sh.c { align-items: center; gap: 1.5rem; }
 .sh .stamp { width: clamp(84px, 11vw, 150px); height: auto; flex: none; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-#pg { position: fixed; top: 0; inset-inline-start: 0; height: 4px; width: 0; background: var(--ink); z-index: 10; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+#pg { position: fixed; top: 0; inset-inline-start: 0; height: 4px; width: 0; background: var(--red); z-index: 10; }
 
 .hero { padding-top: calc(68px + 2.5rem); }
 .meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); margin-bottom: 1.8rem; }
 h1 { font-size: clamp(2.4rem, 6.8vw, 6.9rem); }
 .hg { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(1.5rem, 4vw, 4rem); margin: 2.5rem 0; }
-.ph { border: 2px solid var(--ink); aspect-ratio: 3/4; overflow: hidden; background: #fff; max-width: 400px; width: 100%; }
+.ph { border: 2px solid var(--ink); aspect-ratio: 3/4; overflow: hidden; background: var(--paper); max-width: 400px; width: 100%; }
 .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hc { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; }
 .role { font-size: clamp(1.6rem, 3.4vw, 3.2rem); }
@@ -206,7 +209,7 @@ section { padding: clamp(4rem, 10vw, 9rem) 0; border-top: 2px solid var(--ink); 
 .scr.g3 { grid-template-columns: repeat(3, 1fr); }
 .scr .wide { grid-column: 1 / -1; }
 .scr figure, .la figure { margin: 0; }
-.scr a, .la figure a { display: block; aspect-ratio: 16/9; border: 2px solid var(--ink); background: #fbf8e8; overflow: hidden; cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
+.scr a, .la figure a { display: block; aspect-ratio: 16/9; border: 2px solid var(--ink); background: #fffdf5; overflow: hidden; cursor: zoom-in; transition: transform .2s, box-shadow .2s; }
 .la figure a { aspect-ratio: 4/5; }
 .scr a:hover, .la figure a:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
 .scr img, .la img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -224,7 +227,7 @@ dialog#lb::backdrop { background: var(--bg); }
 .lbt, .lbf { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .lbt .n { font-size: .85rem; letter-spacing: .14em; }
 .lbs { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-.lbs img { max-width: 100%; max-height: 100%; object-fit: contain; border: 2px solid var(--ink); background: #fbf8e8; opacity: 0; transition: opacity .25s; }
+.lbs img { max-width: 100%; max-height: 100%; object-fit: contain; border: 2px solid var(--ink); background: #fffdf5; opacity: 0; transition: opacity .25s; }
 .lbs img.on { opacity: 1; }
 .lbf figcaption { display: flex; flex-direction: column; line-height: 1.4; }
 .lbf figcaption b { font-weight: 600; }
@@ -355,7 +358,7 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 .rv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem 1.5rem; align-items: start; padding-bottom: 0; }
 .pa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem 1.1rem; align-items: start; }
 .rv figure, .pa figure { margin: 0; }
-.pa a, .rv a { display: block; border: 2px solid var(--ink); overflow: hidden; cursor: zoom-in; background: #fbf8e8; transition: transform .2s, box-shadow .2s; }
+.pa a, .rv a { display: block; border: 2px solid var(--ink); overflow: hidden; cursor: zoom-in; background: #fffdf5; transition: transform .2s, box-shadow .2s; }
 .pa a { aspect-ratio: 4/5; }
 .pa.t a { aspect-ratio: 9/16; }
 .pa a:hover, .rv a:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
@@ -395,8 +398,8 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 .pk .hl .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 .pk .hl .btn:hover { background: transparent; color: var(--bg); }
 /* featured package has an inverted background, so its heading gradient is inverted too (otherwise it fades into the card) */
-.pk .hl { --g1: #fff; --g2: #a8a8a8; }
-:root[data-theme=dark] .pk .hl { --g1: #0a0a0a; --g2: #585858; }
+.pk .hl { --g1: #ff5a60; --g2: #ee2b33; }
+:root[data-theme=dark] .pk .hl { --g1: #e0202b; --g2: #a8111d; }
 [lang=ar] .pk li, [lang=ar] .pk p { font-size: 1.1rem; }
 @media(max-width:860px) { .pk { grid-template-columns: 1fr; } .pk > div { border-inline-end: 0; border-bottom: 2px solid var(--ink); } .pk > div:last-child { border: 0; } }
 
@@ -602,12 +605,12 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 @media(max-width: 860px) { .gd { grid-template-columns: repeat(2, 1fr); } }
 @media(max-width: 560px) { .gd, .gd.g4 { grid-template-columns: 1fr; } }
 
-/* ===== Headings: white → gray gradient fill, no stroke =====
+/* ===== Headings: red gradient fill (CV red), no stroke =====
    Same block lives at the end of style.css. Covers every h1–h6 by tag (no .d class needed)
    and the .role line under the name. !important so no earlier rule can bring back a solid fill or an outline.
-   Dark theme: white → gray. Light theme: the same idea mirrored (near-black → gray), since white would vanish on white. */
-:root{--g1:#0a0a0a;--g2:#585858}
-:root[data-theme=dark]{--g1:#fff;--g2:#a8a8a8}
+   Light theme (cream surface): bright red → deep red. Dark theme (rich-black surface): lighter red → red, so it keeps its contrast. */
+:root{--g1:#e0202b;--g2:#a8111d}
+:root[data-theme=dark]{--g1:#ff5a60;--g2:#ee2b33}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   h1,h2,h3,h4,h5,h6,.role{
     background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%)!important;
@@ -692,7 +695,7 @@ nav { view-transition-name: nav; }
 /* 4. Hover feedback (pointer devices only) */
 @media (hover: hover) {
   .btn { transition: .25s, translate .3s var(--mo), box-shadow .3s var(--mo); }
-  .btn:hover { translate: -2px -2px; box-shadow: 4px 4px 0 var(--ink); }
+  .btn:hover { translate: -2px -2px; box-shadow: 4px 4px 0 var(--red); }
   .btn:active { translate: 0 0; box-shadow: none; }
 
   .scr a, .la figure a, .pa a, .rv a { transition: transform .35s var(--mo), box-shadow .35s var(--mo); }

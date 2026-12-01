@@ -8,7 +8,7 @@ html.pdfv-open { overflow: hidden; }
   width: 100%; height: 100%; height: 100dvh;
   max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0;
-  background: #0c0e12; color: #f3f3f1;
+  background: #171314; color: #fdfbed;
   overflow: hidden;
   font-size: 15px; line-height: 1.4;
   flex-direction: column;
@@ -25,7 +25,7 @@ html.pdfv-open { overflow: hidden; }
   align-items: center;
   gap: .5rem 1.25rem;
   padding: max(.5rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) .5rem max(1.25rem, env(safe-area-inset-left));
-  background: #14171c;
+  background: #1f1b1c;
   border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 .pdfv-t { grid-area: t; min-width: 0; font-weight: 600; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -38,7 +38,7 @@ html.pdfv-open { overflow: hidden; }
   display: inline-flex; align-items: center; justify-content: center;
   width: 40px; height: 40px; margin: 0; padding: 0;
   border: 0; border-radius: 10px;
-  background: transparent; color: #f3f3f1;
+  background: transparent; color: #fdfbed;
   font: inherit; text-decoration: none; cursor: pointer;
   transition: background .15s;
   -webkit-tap-highlight-color: transparent;
@@ -46,7 +46,7 @@ html.pdfv-open { overflow: hidden; }
 .pdfv .pdfv-b:hover { background: rgba(255, 255, 255, .1); }
 .pdfv .pdfv-b:focus-visible,
 .pdfv-pg input:focus-visible,
-.pdfv-sc:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pdfv-sc:focus-visible { outline: 2px solid #fdfbed; outline-offset: 2px; }
 .pdfv .pdfv-b[disabled] { opacity: .35; cursor: default; background: transparent; }
 .pdfv .pdfv-zv { width: auto; min-width: 58px; padding: 0 .5rem; font-size: .875rem; font-variant-numeric: tabular-nums; }
 
@@ -64,7 +64,7 @@ html.pdfv-open { overflow: hidden; }
 
 /* ---------- progress + pages ---------- */
 .pdfv-pr { flex: none; height: 2px; }
-.pdfv-pr i { display: block; width: 0; height: 100%; background: #fff; transition: width .2s; }
+.pdfv-pr i { display: block; width: 0; height: 100%; background: #ee2b33; transition: width .2s; }
 
 .pdfv-sc {
   position: relative; flex: 1 1 auto; min-height: 0;
@@ -81,9 +81,9 @@ html.pdfv-open { overflow: hidden; }
   background: #fff; border-radius: 2px;
   box-shadow: 0 6px 28px rgba(0, 0, 0, .45);
 }
-.pdfv-p:not(.is-on) { background: #1b1f26; animation: pdfv-pulse 1.4s ease-in-out infinite; }
+.pdfv-p:not(.is-on) { background: #2a2526; animation: pdfv-pulse 1.4s ease-in-out infinite; }
 .pdfv-p canvas { display: block; width: 100%; height: 100%; }
-@keyframes pdfv-pulse { 50% { background: #232831; } }
+@keyframes pdfv-pulse { 50% { background: #352f30; } }
 
 /* ---------- status / error message ---------- */
 .pdfv-ms {
@@ -95,7 +95,7 @@ html.pdfv-open { overflow: hidden; }
 .pdfv-ms p { margin: 0; }
 .pdfv .pdfv-lk {
   pointer-events: auto; padding: .6rem 1.1rem; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .35); color: #fff; text-decoration: none;
+  border: 1px solid rgba(253, 251, 237, .35); color: #fdfbed; text-decoration: none;
 }
 .pdfv .pdfv-lk:hover { background: rgba(255, 255, 255, .12); }
 
