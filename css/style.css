@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap");
 /* Tajarib covers Arabic + Latin + digits in 5 real weights, so no unicode-range split and no faux bold. Glyphs it lacks (arrows, ✦) fall back to the system font. */
 @font-face { font-family: TJ; src: url(../assets/fonts/Tajarib-Light.woff2) format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: TJ; src: url(../assets/fonts/Tajarib-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -37,6 +38,8 @@ body {
   color: var(--ink);
   font: 300 1rem/1.7 var(--b);
   transition: background .3s, color .3s;
+  position: relative;
+  min-height: 100vh;
 }
 [lang=ar] body { font-weight: 400; line-height: 1.9; }
 [lang=ar] nav ul, [lang=ar] .meta, [lang=ar] .tags, [lang=ar] .btn, [lang=ar] footer, [lang=ar] .soc .sl, [lang=ar] .sv span, [lang=ar] .sh span, [lang=ar] button { letter-spacing: 0; }
@@ -346,7 +349,7 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 
 .av { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.2rem; border: 2px solid var(--ink); border-radius: 99px; padding: .3rem 1rem; font: 600 .85rem/1.4 var(--b); }
 .av i { width: .7rem; height: .7rem; border-radius: 50%; background: #1fa855; box-shadow: 0 0 0 4px rgba(31, 168, 85, .25); animation: avp 1.4s ease-in-out infinite; }
-@keyframes avp { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(31, 168, 85, .3); } 50% { opacity: .25; box-shadow: 0 0 0 9px rgba(31, 168, 85, 0); } }
+@keyframes avp { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(31, 168, 85, .3); } 50% { opacity: .25; box-shadow: 0 0 0 99px rgba(31, 168, 85, 0); } }
 [lang=ar] .av { font-size: 1.05rem; }
 
 .pfg { display: grid; grid-template-columns: 1fr 1fr 2fr; border: 2px solid var(--ink); }
@@ -772,18 +775,45 @@ html.rl #pg { display: none; }
 [lang=ar] .pfg .pl { font-size: 1.05rem; }
 
 
-/* ===== 2026 cover look: serif display, film grain, fiery glow, ticker ===== */
+/* ===== Global Background: 90deg soft gradient glow & fine noise texture across the whole site ===== */
 html:not([lang=ar]) .d { text-transform: none; letter-spacing: -.02em; line-height: 1.12; font-weight: 600; }
-body::after { content: ""; position: fixed; inset: 0; z-index: 99; pointer-events: none; opacity: .05; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.hero { position: relative; }
-.hero::before { content: ""; position: absolute; z-index: -1; right: 0; bottom: 0; width: 75%; height: 80%; pointer-events: none;
-  background: radial-gradient(ellipse 75% 75% at 80% 70%, #f4a83a 0, #ec3a7a 18%, #e5231d 38%, transparent 70%); opacity: .9;
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); }
-:root:not([data-theme=dark]) .hero::before { opacity: .28; }
+
+/* 1. خامة Noise ناعمة وشاملة لكل الموقع */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 2. الجرادينت المتوهج بدرجة 90 شاملاً الخلفية بالكامل */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(197, 20, 24, 0.08) 35%, rgba(236, 58, 122, 0.15) 70%, rgba(244, 168, 58, 0.22) 100%);
+  opacity: .6;
+  filter: blur(60px);
+}
+
+:root:not([data-theme=dark]) body::before {
+  opacity: .25;
+  filter: blur(70px);
+}
+:root:not([data-theme=dark]) body::after { opacity: .025; }
+
+/* إزالة الـ gradient القديم المخصص للهيرو فقط لعدم التضارب */
+.hero::before { display: none; }
+
 nav { background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .nc, .btn:not(.o) { background: var(--red); border-color: var(--red); color: #fcfaeb; }
 .nc:hover, .btn:not(.o):hover { background: transparent; color: var(--ink); }
-.sh :is(h1, h2)::after { content: "\2726"; color: var(--red); font-size: .4em; vertical-align: super; margin-inline-start: .25em; }
+
 .cvt { overflow: hidden; background: #141414; color: #fcfaeb; border-block: 1px solid #2a2a2a; padding: .9rem 0; white-space: nowrap; direction: ltr; }
 .cvt div { display: inline-flex; animation: cvt 30s linear infinite; }
 .cvt span { font: 300 1.7rem Poppins, system-ui, sans-serif; padding-inline: 1.4rem; }
@@ -792,3 +822,12 @@ nav { background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filte
 @keyframes cvt { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .cvt div { animation: none; } }
 html:not([lang=ar]) :is(.big, .mq) { font-family: var(--d); text-transform: none; }
+
+/* hero name: Bold (English) */
+html:not([lang=ar]) .hc h1 { font-weight: 700; }
+
+/* ===== Nav: heavier weight on hover/focus and for the current page ===== */
+nav ul a:hover, nav ul a:focus-visible { font-weight: 600; letter-spacing: .107em; }
+nav ul a[aria-current=page] { font-weight: 700; letter-spacing: .093em; }
+[lang=ar] nav ul a:hover, [lang=ar] nav ul a:focus-visible { font-weight: 700; letter-spacing: 0; }
+[lang=ar] nav ul a[aria-current=page] { font-weight: 900; letter-spacing: 0; }
