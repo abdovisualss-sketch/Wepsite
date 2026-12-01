@@ -348,8 +348,8 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 [lang=ar] .nc { font-size: 1rem; }
 
 .av { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.2rem; border: 2px solid var(--ink); border-radius: 99px; padding: .3rem 1rem; font: 600 .85rem/1.4 var(--b); }
-.av i { width: .7rem; height: .7rem; border-radius: 50%; background: #1fa855; box-shadow: 0 0 0 4px rgba(31, 168, 85, .25); animation: avp 1.4s ease-in-out infinite; }
-@keyframes avp { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(31, 168, 85, .3); } 50% { opacity: .25; box-shadow: 0 0 0 99px rgba(31, 168, 85, 0); } }
+.av i { width: .7rem; height: .7rem; border-radius: 50%; background: #1fa855; box-shadow: 0 0 0 2px rgba(31, 168, 85, .35); animation: avp 2.2s ease-in-out infinite; }
+@keyframes avp { 0%, 100% { opacity: 1; box-shadow: 0 0 0 2px rgba(31, 168, 85, .35); } 50% { opacity: .65; box-shadow: 0 0 0 3px rgba(31, 168, 85, .5); } }
 [lang=ar] .av { font-size: 1.05rem; }
 
 .pfg { display: grid; grid-template-columns: 1fr 1fr 2fr; border: 2px solid var(--ink); }
