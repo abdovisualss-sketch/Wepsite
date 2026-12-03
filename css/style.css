@@ -402,9 +402,9 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 .pk .hl { background: var(--ink); color: var(--bg); }
 .pk .hl .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 .pk .hl .btn:hover { background: transparent; color: var(--bg); }
-/* featured package has an inverted background, so its heading gradient is inverted too (otherwise it fades into the card) */
-.pk .hl { --g1: #ff5a60; --g2: #ee2b33; }
-:root[data-theme=dark] .pk .hl { --g1: #e0202b; --g2: #a8111d; }
+/* featured package has an inverted background, so its heading colour is inverted too (otherwise it disappears into the card) */
+.pk .hl :is(h1, h2, h3, h4) { color: #ff5a60 !important; }
+:root[data-theme=dark] .pk .hl :is(h1, h2, h3, h4) { color: #c51418 !important; }
 [lang=ar] .pk li, [lang=ar] .pk p { font-size: 1.1rem; }
 @media(max-width:860px) { .pk { grid-template-columns: 1fr; } .pk > div { border-inline-end: 0; border-bottom: 2px solid var(--ink); } .pk > div:last-child { border: 0; } }
 
@@ -610,25 +610,19 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 @media(max-width: 860px) { .gd { grid-template-columns: repeat(2, 1fr); } }
 @media(max-width: 560px) { .gd, .gd.g4 { grid-template-columns: 1fr; } }
 
-/* ===== Headings: red gradient fill (CV red), no stroke =====
-   Same block lives at the end of style.css. Covers every h1–h6 by tag (no .d class needed)
-   and the .role line under the name. !important so no earlier rule can bring back a solid fill or an outline.
-   Light theme (cream surface): bright red → deep red. Dark theme (rich-black surface): lighter red → red, so it keeps its contrast. */
-:root{--g1:#e0202b;--g2:#a8111d}
-:root[data-theme=dark]{--g1:#ff5a60;--g2:#ee2b33}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  h1,h2,h3,h4,h5,h6,.role{
-    background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%)!important;
-    -webkit-background-clip:text!important;background-clip:text!important;
-    -webkit-text-fill-color:transparent!important;
-    -webkit-text-stroke:0!important;text-stroke:0!important;
-    text-shadow:none!important;paint-order:normal!important;
-    padding-block:.05em
-  }
-  /* tiles whose background flips on hover: the heading goes back to a solid colour */
-  .sv div:hover :is(h1,h2,h3,h4),.xt:hover :is(h1,h2,h3,h4),.wl li:hover :is(h1,h2,h3,h4),.about-card:hover :is(h1,h2,h3,h4){
-    background:none!important;-webkit-text-fill-color:currentColor!important
-  }
+/* ===== Headings: solid CV red, no gradient, no stroke =====
+   Covers every h1-h6 by tag (no .d class needed) and the .role line under the name.
+   !important so no earlier rule can bring back a gradient fill or an outline. */
+h1,h2,h3,h4,h5,h6,.role{
+  background:none!important;
+  color:var(--red)!important;
+  -webkit-text-fill-color:currentColor!important;
+  -webkit-text-stroke:0!important;text-stroke:0!important;
+  text-shadow:none!important;paint-order:normal!important
+}
+/* tiles whose background flips on hover: the heading takes the tile's colour */
+.sv div:hover :is(h1,h2,h3,h4),.xt:hover :is(h1,h2,h3,h4),.wl li:hover :is(h1,h2,h3,h4),.about-card:hover :is(h1,h2,h3,h4){
+  color:inherit!important
 }
 
 /* ===== Skills icons + Apps page ===== */
@@ -775,7 +769,7 @@ html.rl #pg { display: none; }
 [lang=ar] .pfg .pl { font-size: 1.05rem; }
 
 
-/* ===== Global Background: 90deg soft gradient glow & fine noise texture across the whole site ===== */
+/* ===== Global Background: flat colour + fine noise texture across the whole site (no gradient) ===== */
 html:not([lang=ar]) .d { text-transform: none; letter-spacing: -.02em; line-height: 1.12; font-weight: 600; }
 
 /* 1. خامة Noise ناعمة وشاملة لكل الموقع */
@@ -789,25 +783,8 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* 2. الجرادينت المتوهج بدرجة 90 شاملاً الخلفية بالكامل */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent 0%, rgba(197, 20, 24, 0.08) 35%, rgba(236, 58, 122, 0.15) 70%, rgba(244, 168, 58, 0.22) 100%);
-  opacity: .6;
-  filter: blur(60px);
-}
-
-:root:not([data-theme=dark]) body::before {
-  opacity: .25;
-  filter: blur(70px);
-}
 :root:not([data-theme=dark]) body::after { opacity: .025; }
 
-/* إزالة الـ gradient القديم المخصص للهيرو فقط لعدم التضارب */
 .hero::before { display: none; }
 
 nav { background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }

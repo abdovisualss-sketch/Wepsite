@@ -26,15 +26,15 @@
       need: 'محتاج إيه؟', hintN: 'اختار واحد أو أكتر', name: 'اسمك', org: 'اسم الشركة أو المشروع',
       about: 'المشروع في كام سطر', aboutPh: 'إيه هو، لمين، وعايز يحقق إيه؟',
       when: 'محتاجه إمتى؟', budget: 'الميزانية (اختياري)', budgetPh: 'نطاق تقريبي، أو «نتكلم»',
-      needs: { brand: 'هوية بصرية', logo: 'شعار', guide: 'دليل هوية', edu: 'تصميم تعليمي وتنسيق كتب', info: 'إنفوجرافيك وموشن', other: 'حاجة تانية' },
+      needs: { brand: 'Brand Identity', logo: 'Logo', guide: 'Brand Guideline', edu: 'Educational Design و Book Layout', info: 'Infographics و Motion', other: 'حاجة تانية' },
       whens: { asap: 'في أسرع وقت', month: 'خلال شهر', quarter: 'خلال شهرين أو تلاتة', flex: 'مرن' },
       r: { name: 'الاسم', org: 'الشركة أو المشروع', need: 'المطلوب', when: 'الميعاد', budget: 'الميزانية', about: 'عن المشروع' },
-      title: 'بريف', to: 'إلى عبدالله محمد', group: 'معاينة حيّة للبريف',
-      email: 'ابعت بالإيميل', wa: 'ابعت على واتساب', copy: 'انسخ البريف', copied: 'اتنسخ',
+      title: 'Brief', to: 'إلى عبدالله محمد', group: 'معاينة حيّة للـ Brief',
+      email: 'ابعت بالـ Email', wa: 'ابعت على WhatsApp', copy: 'انسخ الـ Brief', copied: 'اتنسخ',
       wait: 'اختار خدمة واحدة على الأقل واكتب سطر عن المشروع عشان تقدر تبعته.',
-      ready: 'جاهز. الإيميل بيفتح تطبيق البريد عندك؛ ولو ما فتحش انسخ البريف والصقه في أي مكان.',
+      ready: 'جاهز. الـ Email بيفتح تطبيق البريد عندك؛ ولو ما فتحش انسخ الـ Brief والصقه في أي مكان.',
       fail: 'ما قدرتش أنسخ. حدّد النص في المعاينة وانسخه بإيدك.',
-      hi: 'أهلًا عبدالله،', intro: 'حابب أتكلم معاك عن مشروع.', sig: 'مبعوت من abdovisuals.com', subj: 'بريف مشروع: ', sep: '، ', loc: 'ar-EG-u-nu-latn'
+      hi: 'أهلًا عبدالله،', intro: 'حابب أتكلم معاك عن مشروع.', sig: 'مبعوت من abdovisuals.com', subj: 'Brief مشروع: ', sep: '، ', loc: 'ar-EG-u-nu-latn'
     }
   };
   var L = function () { return h.lang === 'ar' ? 'ar' : 'en'; }, t = function () { return T[L()]; };

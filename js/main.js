@@ -15,7 +15,7 @@ function lang(l,keep){
     h.lang=l;h.dir=l=='ar'?'rtl':'ltr';
     $('[data-ar]').forEach(e=>e.innerHTML=l=='ar'?e.dataset.ar:e.dataset.en);
     $('[data-href-ar]').forEach(e=>e.setAttribute('href',l=='ar'?e.dataset.hrefAr:e.dataset.hrefEn));
-    const bt=d.body.dataset;d.title=bt.ptEn?(l=='ar'?bt.ptAr+' — عبدالله محمد':bt.ptEn+' — Abdallah Mohamed'):(l=='ar'?'عبدالله محمد — مصمم هوية بصرية':'Abdallah Mohamed — Brand Identity Designer');
+    const bt=d.body.dataset;d.title=bt.ptEn?(l=='ar'?bt.ptAr+' — عبدالله محمد':bt.ptEn+' — Abdallah Mohamed'):(l=='ar'?'عبدالله محمد — Brand Identity Designer':'Abdallah Mohamed — Brand Identity Designer');
   }
   lg.textContent=l=='ar'?'EN':'عربي';lg.lang=l=='ar'?'en':'ar';
   lg.setAttribute('aria-label',l=='ar'?'Switch to English':'التبديل إلى العربية');
