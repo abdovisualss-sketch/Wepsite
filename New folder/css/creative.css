@@ -1,0 +1,108 @@
+/* Creative layer: hero lettering, brand-tinted sections, lettering playground */
+.hl { display: inline-block; white-space: pre; transition: transform .3s cubic-bezier(.2,.8,.2,1), color .25s; will-change: transform; }
+.hl.on { color: var(--red); }
+[lang=ar] .hero h1.d {
+  background: radial-gradient(circle 190px at var(--mx, -400px) var(--my, -400px), var(--red), var(--ink) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* The section takes the strongest color of the project in view */
+#featured, #guidelines { background: color-mix(in srgb, var(--tint, var(--bg)) 15%, var(--bg)); transition: background .9s ease; }
+
+#pg { padding: clamp(3rem, 8vw, 6rem) 0; }
+#pg .pgp { max-width: 46ch; margin-top: .6rem; color: var(--mute); }
+.pgi { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: 1.6rem 0 2rem; }
+.pgi input { flex: 1 1 16rem; font: 600 1.1rem var(--b); padding: .75rem 1.2rem; border: 2px solid var(--ink); border-radius: 99px; background: var(--paper); color: var(--ink); }
+.pgi input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.pgg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+.pgc { border: 2px solid var(--ink); border-radius: 8px; padding: 1.2rem 1.4rem 1rem; background: var(--paper); min-height: 11.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; overflow: hidden; }
+.pgc b { font: 400 clamp(2.3rem, 5vw, 3.6rem)/1.35 var(--f), var(--b); font-weight: 400; overflow-wrap: anywhere; }
+.pgc small { font: 600 .8rem var(--b); color: var(--mute); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hl, #featured, #guidelines { transition: none; }
+}
+
+/* Brand skins */
+.sk { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.sk p { width: 100%; font-size: .9rem; color: var(--mute); }
+.sk button { display: inline-flex; align-items: center; gap: .5rem; }
+.sk i { width: .85rem; height: .85rem; border-radius: 50%; background: var(--c); border: 1.5px solid currentColor; }
+.sk button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+
+/* ==========================================================================
+   Brand story: flat and quiet.
+   It uses its own colour variables (--sb background, --sk ink, --sa accent)
+   so they never collide with --b, the site's body font.
+   ========================================================================== */
+#bs { position: fixed; inset: 0; z-index: 100; display: grid; background: var(--sb); color: var(--sk); font-family: var(--d); user-select: none; -webkit-user-select: none; }
+#bs button { border-color: var(--sk); color: var(--sk); background: none; }
+#bs button:hover, #bs button.main { background: var(--sk); color: var(--sb); }
+#bs button.main:hover { background: none; color: var(--sk); }
+#bs :focus-visible { outline: 3px solid var(--sk); outline-offset: 3px; }
+#bs :is(h1, h2, h3, b, p) { color: var(--sk) !important; -webkit-text-fill-color: currentColor !important; }
+
+.bs-p { position: absolute; inset: max(14px, env(safe-area-inset-top)) 14px auto; display: flex; gap: 6px; z-index: 2; }
+.bs-p i { flex: 1; height: 3px; border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--sk) 25%, transparent); }
+.bs-p u { display: block; height: 100%; background: var(--sk); transform: scaleX(0); transform-origin: left; }
+[lang=ar] .bs-p u { transform-origin: right; }
+.bs-p .done u { transform: scaleX(1); }
+.bs-p .on u { animation: bs-fill var(--dur) linear forwards; }
+#bs.hold .bs-p u { animation-play-state: paused; }
+.bs-x { position: absolute; top: max(28px, calc(env(safe-area-inset-top) + 14px)); inset-inline-end: 16px; z-index: 2; font-size: 1.3rem !important; line-height: 1; padding: .3rem .8rem !important; }
+
+.bs-sc { grid-area: 1 / 1; display: grid; place-content: center; justify-items: center; gap: 1.6rem; padding: 4.5rem 1.5rem 2rem; text-align: center; animation: bs-in .6s both; }
+.bs-lg { display: block; width: min(70vw, var(--w, 520px)); max-height: 34vh; height: auto; color: var(--sa); }
+.bs-lg svg { display: block; width: 100%; height: auto; max-height: 34vh; }
+.bs-t { font: 700 clamp(3rem, 12vw, 9rem)/1 var(--d); text-transform: uppercase; }
+[lang=ar] .bs-t { font-weight: 900; text-transform: none; line-height: 1.3; }
+.bs-d { max-width: 36ch; font: 300 clamp(1rem, 2vw, 1.35rem)/1.6 var(--b); }
+.bs-cv { display: block; max-width: min(82vw, 1000px); max-height: 68vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--sk) 14%, transparent); }
+
+.bs-pl { direction: ltr; display: flex; gap: clamp(.4rem, 1.4vw, 1rem); width: min(90vw, 900px); height: min(46vh, 380px); }
+.bs-sw { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: .15rem; padding: .8rem; border-radius: 6px; background: var(--c); color: var(--t); font: 600 clamp(.6rem, 1.3vw, .85rem)/1.3 var(--b); text-align: start; outline: 1.5px solid color-mix(in srgb, var(--sk) 20%, transparent); outline-offset: -1.5px; animation: bs-in .5s calc(var(--i) * 90ms) both; }
+.bs-sw .hx { font-weight: 700; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+
+.bs-gl { position: relative; width: min(82vw, 960px); height: min(66vh, 560px); }
+.bs-gl img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; opacity: 0; animation: bs-gx var(--s) var(--d) both; box-shadow: 0 0 0 1px color-mix(in srgb, var(--sk) 14%, transparent); }
+.bs-gl img.last { animation-name: bs-gx2; }
+
+.bs-ey { font: 400 clamp(1rem, 2.4vw, 1.4rem)/1.3 var(--b); opacity: .85; }
+.bs-nm { font: 700 clamp(3rem, 12vw, 8rem)/1.05 var(--d); text-transform: uppercase; }
+[lang=ar] .bs-nm { font-weight: 900; text-transform: none; line-height: 1.3; }
+.bs-e { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; align-items: center; }
+#bs a.bs-be { display: inline-flex; align-items: center; font: 600 .8rem var(--b); padding: .35rem .9rem; border: 2px solid var(--sk); border-radius: 99px; color: var(--sk); }
+#bs a.bs-be:hover { background: var(--sk); color: var(--sb); }
+
+@keyframes bs-fill { to { transform: scaleX(1); } }
+@keyframes bs-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes bs-gx { 0% { opacity: 0; } 10%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bs-gx2 { 0% { opacity: 0; } 10%, 100% { opacity: 1; } }
+@media (max-width: 600px) { .bs-sw { padding: .7rem .3rem; align-items: center; text-align: center; } .bs-sw span:not(.hx) { display: none; } }
+/* Reduced motion: nothing moves and nothing advances by itself; the work shows as a grid */
+@media (prefers-reduced-motion: reduce) {
+  #bs * { animation: none !important; }
+  .bs-gl { height: auto; max-height: 70vh; overflow: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+  .bs-gl img { position: static; opacity: 1; width: min(44%, 320px); }
+}
+
+/* Brand band under the hero */
+#bb { padding: clamp(3rem, 8vw, 6rem) 0; border-top: 2px solid var(--ink); }
+#bb .bbp { max-width: 46ch; margin-top: .6rem; color: var(--mute); }
+.bbg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; margin-top: 2rem; }
+.bt, .bt:hover { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; text-align: start; padding: 1rem 1rem 1.2rem; border-radius: 14px; border: 2px solid var(--ink); background: var(--sb); color: var(--sk); cursor: pointer; transition: transform .25s; }
+.bt:hover { transform: translateY(-4px); }
+.bt:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.bt img, .bt-ph { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
+.bt-ph { display: grid; place-items: center; padding: 1rem; text-align: center; background: color-mix(in srgb, var(--sk) 10%, var(--sb)); font: 600 1rem var(--b); }
+.bt-n { flex: 1 1 auto; font: 700 clamp(1.9rem, 3.6vw, 2.9rem)/1.05 var(--d); text-wrap: balance; }
+.bt-s { font: 500 .9rem var(--b); color: var(--sa); }
+.bt[aria-pressed=true] { box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--sa); }
+@media (prefers-reduced-motion: reduce) { .bt { transition: none; } .bt:hover { transform: none; } }
+
+/* Chip shown while a brand is worn */
+.sk-chip { position: fixed; z-index: 50; inset-block-end: 16px; inset-inline-end: 16px; display: flex; align-items: center; gap: .7rem; padding: .45rem .5rem .45rem 1rem; background: var(--ink); color: var(--bg); border-radius: 99px; font: 600 .85rem var(--b); }
+.sk-chip[hidden] { display: none; }
+.sk-chip button { background: var(--bg); color: var(--ink); border-color: var(--bg); }
