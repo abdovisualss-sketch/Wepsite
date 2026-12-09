@@ -7,7 +7,6 @@
   const BEHANCE = 'https://www.behance.net/abdo_visuals';
   // Paste each project's own Behance link here. Empty means the buttons open your profile.
   const LINK = {
-    NEXA: 'https://www.behance.net/gallery/251442585/NEXA-Architecture-Brand-Identity',
     TT: 'https://www.behance.net/gallery/254194405/DLight-Tuesday-Talk',
     Away: 'https://www.behance.net/gallery/256786459/Away-Sub-brand-Visual-Identity-Guidelines',
     Seha: 'https://www.behance.net/gallery/255750177/Seha-Academy-Brand-Identity-Guidelines',
@@ -19,10 +18,6 @@
 
   // Real brand colors, read from each brand's own guideline pages
   const K = {
-    NEXA: { id: 'nexa', bg: '#3B3F1B', ink: '#F4F6E0', ac: '#CCDB2A',
-            pal: ['#3B3F1B', '#CCDB2A', '#FFFFFF', '#666666'],
-            pn: ar ? ['زيتوني حضري', 'خط نكسس', 'أبيض خرساني', 'رمادي إنشائي'] : ['Urban Olive', 'Nexus Line', 'Concrete White', 'Structural Gray'],
-            d: ar ? 'استوديو معماري وابتكار عمراني.' : 'Architecture and urban innovation studio.' },
     TT: { id: 'tt', name: ar ? 'حديث الثلاثاء' : 'Tuesday Talk', bg: '#212121', ink: '#F4F4F4', ac: '#F21C1C', logo: A + 'tt/logo.webp',
           pal: ['#F21C1C', '#36B37E', '#3B82F6', '#171717', '#FFC857'], d: 'DLight Tuesday Talk' },
     Away: { id: 'away', sel: '#away-home', bg: '#13103E', ink: '#FFF2D7', ac: '#F05751',
@@ -32,8 +27,8 @@
   };
   const nm = n => K[n].name || n;
   const T = ar
-    ? { l: 'شوف الموقع بهوية واحد من البراندات:', o: 'هويتي', bh: 'موقع واحد، أربع هويات.', bp: 'اختار براند، هتشوف حكايته، وبعدها الموقع كله يتحول لهويته.', w: 'شوف الحكاية', wear: 'الموقع بهوية ', back: 'رجوع لهويتي', e: 'ادخل الموقع بهوية', n: 'ادخل', x: 'إغلاق', be: 'شوف المشروع على Behance' }
-    : { l: "See this site wearing a client's identity:", o: 'My style', bh: 'One site. Four identities.', bp: 'Pick a brand. Its story plays, then the whole site becomes it.', w: 'Watch the story', wear: 'Wearing ', back: 'Back to my style', e: 'Enter the site as', n: 'Enter', x: 'Close', be: 'View on Behance' };
+    ? { l: 'شوف الموقع بهوية واحد من البراندات:', o: 'هويتي', bh: 'موقع واحد، ثلاث هويات.', bp: 'اختار براند، هتشوف حكايته، وبعدها الموقع كله يتحول لهويته.', w: 'شوف الحكاية', wear: 'الموقع بهوية ', back: 'رجوع لهويتي', e: 'ادخل الموقع بهوية', n: 'ادخل', x: 'إغلاق', be: 'شوف المشروع على Behance' }
+    : { l: "See this site wearing a client's identity:", o: 'My style', bh: 'One site. Three identities.', bp: 'Pick a brand. Its story plays, then the whole site becomes it.', w: 'Watch the story', wear: 'Wearing ', back: 'Back to my style', e: 'Enter the site as', n: 'Enter', x: 'Close', be: 'View on Behance' };
 
   const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const lum = c => (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;
@@ -87,13 +82,19 @@
     o.append(pr, x);
 
     const img = (u, c) => Object.assign(el('img', c), { src: u, alt: '', draggable: false });
+    // The brand's main logo: its raster file when it has one, otherwise the real vector from logos.js
+    const logo = w => {
+      if (k.logo) { const i = img(P + k.logo, 'bs-lg'); i.style.setProperty('--w', w || '480px'); i.alt = nm(n); return i; }
+      if (L) { const b = el('div', 'bs-lg'); b.style.setProperty('--w', L.w); b.innerHTML = L.svg; b.setAttribute('role', 'img'); b.setAttribute('aria-label', nm(n)); return b; }
+      return null;
+    };
     const scenes = [];   // { ms, build(sc) }  ms = 0 means it waits for the visitor
 
     scenes.push({ ms: 3000, build: sc => {
-      if (k.logo) { const i = img(P + k.logo, 'bs-lg'); i.style.setProperty('--w', '480px'); i.alt = nm(n); sc.append(i); }
-      else if (L) {
-        const b = el('div', 'bs-lg'); b.style.setProperty('--w', L.w); b.innerHTML = L.svg; b.setAttribute('role', 'img'); b.setAttribute('aria-label', nm(n)); sc.append(b);
-        if (L.t) { const t = el('div', 'bs-d'); t.append(el('span', '', L.t[0]), el('b', '', L.t[1])); t.style.fontSize = 'clamp(1.6rem, 4vw, 2.6rem)'; sc.append(t); }
+      const lg = logo();
+      if (lg) {
+        sc.append(lg);
+        if (!k.logo && L.t) { const t = el('div', 'bs-d'); t.append(el('span', '', L.t[0]), el('b', '', L.t[1])); t.style.fontSize = 'clamp(1.6rem, 4vw, 2.6rem)'; sc.append(t); }
       } else sc.append(el('h2', 'bs-t', nm(n)));
       if (d) sc.append(el('p', 'bs-d', d));
     } });
@@ -124,7 +125,7 @@
         const row = el('div', 'bs-e'), en = el('button', 'main', T.n), be = el('a', 'bs-be', T.be), cl = el('button', '', T.x);
         en.type = cl.type = 'button'; en.onclick = () => enter(en); cl.onclick = close;
         be.href = LINK[n] || BEHANCE; be.target = '_blank'; be.rel = 'noopener noreferrer';
-        row.append(en, be, cl); sc.append(el('p', 'bs-ey', T.e), el('h3', 'bs-nm', nm(n)), row);
+        row.append(en, be, cl); sc.append(el('p', 'bs-ey', T.e), logo(k.logo ? '380px' : null) || el('h3', 'bs-nm', nm(n)), row);
       } });
       return list;
     };
@@ -186,7 +187,7 @@
   };
   pill(null, T.o, 'var(--red)'); Object.keys(K).forEach(n => pill(n, nm(n), K[n].bg)); hc.append(box);
 
-  // 2. A big band right under the hero: four tiles, one per identity
+  // 2. A big band right under the hero: one tile per identity
   const band = el('section'); band.id = 'bb';
   band.innerHTML = '<div class="w"><div class="sh"><h2 class="d"></h2></div><p class="bbp"></p><div class="bbg"></div></div>';
   band.querySelector('h2').textContent = T.bh; band.querySelector('.bbp').textContent = T.bp;
