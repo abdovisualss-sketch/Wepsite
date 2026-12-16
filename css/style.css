@@ -834,3 +834,13 @@ nav ul a[aria-current=page] { font-weight: 700; letter-spacing: .093em; }
   .sv.sv5 > div, .sv.sv5 > div:nth-child(n+4) { grid-column: auto; border-top: 0; border-inline-end: 0; border-bottom: 2px solid var(--ink); }
   .sv.sv5 > div:last-child { border-bottom: 0; }
 }
+
+/* ===== Case-study galleries: show screens whole (no 16:9 crop), one per row ===== */
+.scr.fit { align-items: start; }
+.scr.fit a { aspect-ratio: auto; }
+.scr.fit img { height: auto; object-fit: contain; }
+.scr.one { grid-template-columns: 1fr; }
+.scr .narrow { max-width: 760px; }
+
+/* ===== Services: no 01-05 markers (the services are not a sequence) ===== */
+.sv.sv5 :is(h2, h3) { margin-top: 0; }
