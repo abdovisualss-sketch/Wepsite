@@ -27,8 +27,8 @@
   };
   const nm = n => K[n].name || n;
   const T = ar
-    ? { l: 'شوف الموقع بهوية واحد من البراندات:', o: 'هويتي', bh: 'موقع واحد، ثلاث هويات.', bp: 'اختار براند، هتشوف حكايته، وبعدها الموقع كله يتحول لهويته.', w: 'شوف الحكاية', wear: 'الموقع بهوية ', back: 'رجوع لهويتي', e: 'ادخل الموقع بهوية', n: 'ادخل', x: 'إغلاق', be: 'شوف المشروع على Behance' }
-    : { l: "See this site wearing a client's identity:", o: 'My style', bh: 'One site. Three identities.', bp: 'Pick a brand. Its story plays, then the whole site becomes it.', w: 'Watch the story', wear: 'Wearing ', back: 'Back to my style', e: 'Enter the site as', n: 'Enter', x: 'Close', be: 'View on Behance' };
+    ? { l: 'شوف الموقع بهوية واحد من البراندات:', o: 'هويتي', bh: 'حكايات ورا الشغل.', bp: 'اختار حكاية. Tuesday Talk و Away و Seha بيغيّروا شكل الموقع كله، وهايسنس بتفتح دراسة الحالة.', w: 'شوف الحكاية', wear: 'الموقع بهوية ', back: 'رجوع لهويتي', e: 'ادخل الموقع بهوية', n: 'ادخل', x: 'إغلاق', be: 'شوف المشروع على Behance' }
+    : { l: "See this site wearing a client's identity:", o: 'My style', bh: 'Stories behind the work.', bp: 'Pick a story. Tuesday Talk, Away and Seha restyle the whole site; Hisense opens its case study.', w: 'Watch the story', wear: 'Wearing ', back: 'Back to my style', e: 'Enter the site as', n: 'Enter', x: 'Close', be: 'View on Behance' };
 
   const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const lum = c => (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;
@@ -199,5 +199,9 @@
     t.append(im, el('span', 'bt-n', nm(n)), el('span', 'bt-s', T.w));
     t.onclick = () => story(n, t); ctl.push({ el: t, n }); t.setAttribute('aria-pressed', 'false'); grid.append(t);
   });
+  const hs = el('a', 'bt'), isAr = D.documentElement.lang === 'ar';
+  hs.href = 'hisense.html'; hs.style.cssText = '--sb:#0b1f1f;--sk:#fff;--sa:#2cc6c9';
+  hs.append(Object.assign(el('img'), { src: P + 'assets/hisense/m2.webp', alt: '', loading: 'lazy' }), el('span', 'bt-n', isAr ? 'هايسنس' : 'Hisense'), el('span', 'bt-s', isAr ? 'اقرأ الحكاية' : 'Read the story'));
+  grid.append(hs); grid.classList.add('four');
   hero.after(band);
 })();

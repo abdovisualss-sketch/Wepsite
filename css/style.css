@@ -808,3 +808,29 @@ nav ul a:hover, nav ul a:focus-visible { font-weight: 600; letter-spacing: .107e
 nav ul a[aria-current=page] { font-weight: 700; letter-spacing: .093em; }
 [lang=ar] nav ul a:hover, [lang=ar] nav ul a:focus-visible { font-weight: 700; letter-spacing: 0; }
 [lang=ar] nav ul a[aria-current=page] { font-weight: 900; letter-spacing: 0; }
+.pk-h { margin: 3rem 0 1.2rem; font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.pk-ex { text-align: center; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+#bb .bbg.four { grid-template-columns: repeat(4, 1fr); }
+#bb a.bt { text-decoration: none; }
+@media (max-width: 900px) { #bb .bbg.four { grid-template-columns: repeat(2, 1fr); } .pk { grid-template-columns: 1fr; } .pk > div { border-inline-end: 0; border-bottom: 2px solid var(--ink); } }
+@media (max-width: 560px) { #bb .bbg.four { grid-template-columns: 1fr; } }
+
+.prs.six { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 900px) { .prs.six { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 560px) { .prs.six { grid-template-columns: repeat(2, 1fr); } }
+
+
+/* ===== Work: page tabs live in the same tab bar as the categories ===== */
+.wn .wn-sep { flex: none; width: 2px; align-self: stretch; margin-inline: .35rem; background: var(--ink); }
+
+/* ===== Services: five cards as 3 + 2, every cell closed by a border ===== */
+.sv.sv5 { grid-template-columns: repeat(6, 1fr); }
+.sv.sv5 > div { grid-column: span 2; border-inline-end: 2px solid var(--ink); }
+.sv.sv5 > div:nth-child(3), .sv.sv5 > div:nth-child(5) { border-inline-end: 0; }
+.sv.sv5 > div:nth-child(n+4) { grid-column: span 3; border-top: 2px solid var(--ink); }
+.sv.sv5 > div:nth-child(n+4) p { max-width: 46ch; }
+@media(max-width:860px) {
+  .sv.sv5 { grid-template-columns: 1fr; }
+  .sv.sv5 > div, .sv.sv5 > div:nth-child(n+4) { grid-column: auto; border-top: 0; border-inline-end: 0; border-bottom: 2px solid var(--ink); }
+  .sv.sv5 > div:last-child { border-bottom: 0; }
+}
