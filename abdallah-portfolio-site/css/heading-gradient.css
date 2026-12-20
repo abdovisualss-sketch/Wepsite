@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Headings: solid CV red, no gradient, no stroke
+   (Not linked from any page. The same rule lives in style.css.)
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.role {
+  background: none !important;
+  color: var(--red) !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-stroke: 0 !important;
+  text-stroke: 0 !important;
+  text-shadow: none !important;
+  paint-order: normal !important;
+}
+
+/* Tiles whose background flips on hover: the heading takes the tile's colour */
+.sv div:hover :is(h1, h2, h3, h4),
+.xt:hover :is(h1, h2, h3, h4),
+.wl li:hover :is(h1, h2, h3, h4),
+.about-card:hover :is(h1, h2, h3, h4) {
+  color: inherit !important;
+}

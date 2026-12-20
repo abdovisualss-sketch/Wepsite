@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — abdovisuals</title>
+<style>
+:root{--bg:#0e0e10;--pn:#17171a;--ln:#2a2a2e;--tx:#ecebe8;--mu:#8d8c92;--ac:#e8453c;color-scheme:dark}
+@media(prefers-color-scheme:light){:root{--bg:#f5f4f2;--pn:#fff;--ln:#dcdad6;--tx:#1a1a1c;--mu:#6b6a70;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Tahoma,system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 20px;font-size:14px}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button{cursor:pointer}.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+#login{max-width:340px;margin:12vh auto;display:grid;gap:10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.bar input{flex:1;min-width:160px}
+.it{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:14px;margin-bottom:12px}
+.it.ov{border-inline-start:3px solid var(--ac)}
+.k{font-size:12px;color:var(--mu);margin-bottom:8px;display:flex;justify-content:space-between}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.g{grid-template-columns:1fr}}
+textarea{width:100%;min-height:74px;resize:vertical}
+.ac{display:flex;gap:8px;margin-top:10px}
+#msg{position:fixed;bottom:16px;inset-inline:16px;margin:auto;max-width:360px;text-align:center;background:var(--tx);color:var(--bg);padding:10px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+#msg.on{opacity:1}
+.th{max-width:180px;max-height:100px;border-radius:6px;display:block;margin-bottom:8px;background:#fff}.lb{margin:0 0 8px}.btn{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;background:var(--pn);cursor:pointer;display:inline-block}
+</style>
+</head>
+<body>
+<form id="login" hidden>
+  <h1>تسجيل الدخول</h1>
+  <input id="em" type="email" placeholder="الإيميل" autocomplete="username" required>
+  <input id="pw" type="password" placeholder="الباسورد" autocomplete="current-password" required>
+  <button class="pri">دخول</button>
+  <p class="sub" id="le"></p>
+</form>
+
+<div class="w" id="app" hidden>
+  <h1>تعديل محتوى الموقع</h1>
+  <p class="sub">اختار الصفحة والنوع (نصوص، عناصر، صور). التعديل بيظهر في الموقع على طول.</p>
+  <div class="bar">
+    <select id="md"><option value="tx">النصوص</option><option value="it">العناصر (إخفاء / تكرار)</option><option value="im">الصور والملفات</option></select>
+    <select id="pg"></select>
+    <input id="q" type="search" placeholder="دوّر في النصوص…">
+    <button id="out">خروج</button>
+  </div>
+  <div id="list"></div>
+</div>
+<div id="msg"></div>
+
+<script src="js/cms-config.js"></script>
+<script>
+const C=window.CMS,$=s=>document.querySelector(s),enc=encodeURIComponent;
+const NAMES={index:'الرئيسية',about:'عني',services:'الخدمات',work:'الأعمال',experience:'الخبرات',guidelines:'Brand Guidelines',apps:'التطبيقات',manzoor:'منظور',contact:'تواصل',experiments:'تجارب'};
+let S=JSON.parse(sessionStorage.getItem('s')||'null'),MAP={T:{},I:{},M:{}},OV={};
+const toast=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');setTimeout(()=>m.classList.remove('on'),2200)};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+async function api(path,method='GET',body,extra){
+  const go=()=>fetch(C.url+path,{method,body:body&&JSON.stringify(body),headers:{apikey:C.key,Authorization:'Bearer '+(S?S.access_token:C.key),'Content-Type':'application/json',...extra}});
+  let r=await go();
+  if(r.status===401&&S&&S.refresh_token){
+    const t=await fetch(C.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh_token})});
+    if(t.ok){S=await t.json();sessionStorage.setItem('s',JSON.stringify(S));r=await go()}
+  }
+  if(!r.ok)throw new Error(r.status===401||r.status===403?'مش مسموحلك بالتعديل. تأكد من الإيميل في قواعد قاعدة البيانات.':'حصلت مشكلة ('+r.status+')');
+  return r.status===204?null:r.text().then(t=>t?JSON.parse(t):null);
+}
+const put=rows=>api('/rest/v1/site_content?on_conflict=key,lang','POST',rows,{Prefer:'resolution=merge-duplicates,return=minimal'});
+const del=f=>api('/rest/v1/site_content?'+f,'DELETE',null,{Prefer:'return=minimal'});
+
+$('#login').onsubmit=async e=>{
+  e.preventDefault();$('#le').textContent='';
+  try{
+    const r=await fetch(C.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({email:$('#em').value,password:$('#pw').value})});
+    const j=await r.json();if(!r.ok)throw new Error('الإيميل أو الباسورد غلط');
+    S=j;sessionStorage.setItem('s',JSON.stringify(j));start();
+  }catch(x){$('#le').textContent=x.message}
+};
+$('#out').onclick=()=>{sessionStorage.removeItem('s');location.reload()};
+
+async function start(){
+  if(!C||C.url.includes('YOUR-')){document.body.innerHTML='<p style="padding:24px">حط بيانات Supabase في js/cms-config.js الأول.</p>';return}
+  if(!S){$('#login').hidden=false;return}
+  $('#login').hidden=true;$('#app').hidden=false;
+  MAP=await (await fetch('js/content-map.json')).json();
+  try{(await api('/rest/v1/site_content?select=key,lang,value&limit=5000')).forEach(r=>OV[r.key+'|'+r.lang]=r.value)}catch(x){toast(x.message)}
+  const pages=[...new Set(Object.values(MAP.T).map(v=>v.p))];
+  $('#pg').innerHTML=pages.map(p=>`<option value="${p}">${NAMES[p]||p}</option>`).join('');
+  $('#pg').onchange=$('#md').onchange=$('#q').oninput=render;render();
+}
+
+const base=k=>k.includes(':')?k.split(':')[1]:k;
+const dflt=(k,l)=>(MAP.T[base(k)]||{})[l]||'';
+const cur=(k,l)=>OV[k+'|'+l]??dflt(k,l);
+const clones=p=>Object.keys(OV).filter(k=>k.startsWith('cl.'+p+'.')&&!k.includes(':')&&k.endsWith('|en')).map(k=>k.slice(0,-3));
+const of=c=>JSON.parse(OV[c+'|en']).of;
+const textKeys=p=>{const a=Object.keys(MAP.T).filter(k=>MAP.T[k].p===p);clones(p).forEach(c=>(MAP.I[of(c)]?.t||[]).forEach(t=>a.push(c+':'+t)));return a};
+const isImg=s=>/\.(png|jpe?g|gif|webp|svg|avif)(\?|$)/i.test(s);
+
+function rText(p){
+  const q=$('#q').value.trim().toLowerCase();
+  return textKeys(p).filter(k=>!q||(cur(k,'en')+cur(k,'ar')).toLowerCase().includes(q)).map(k=>{
+    const ov=OV[k+'|en']!==undefined||OV[k+'|ar']!==undefined;
+    return `<div class="it${ov?' ov':''}" data-k="${k}">
+      <div class="k"><span>${k}</span><span>${ov?'معدّل':''}</span></div>
+      <div class="g">
+        <textarea class="en" dir="ltr" lang="en" aria-label="English">${esc(cur(k,'en'))}</textarea>
+        <textarea class="ar" dir="rtl" lang="ar" aria-label="العربي">${esc(cur(k,'ar'))}</textarea>
+      </div>
+      <div class="ac"><button class="pri sv">حفظ</button>${ov?'<button class="rs">رجوع للأصل</button>':''}</div>
+    </div>`}).join('');
+}
+function rItems(p){
+  const cl=clones(p);let h='';
+  const card=(k,l,c)=>{const hid=OV[k+'|en']==='hide';return `<div class="it${hid?' ov':''}" data-k="${k}"><p class="lb">${esc(l)}${hid?' — مخفي':''}</p><div class="ac">${c?'<button class="dl">حذف</button>':`<button class="hd">${hid?'إظهار':'إخفاء'}</button><button class="du">تكرار</button>`}</div></div>`};
+  Object.keys(MAP.I).filter(k=>MAP.I[k].p===p&&MAP.I[k].top).forEach(k=>{h+=card(k,MAP.I[k].l,0);cl.filter(c=>of(c)===k).forEach(c=>h+=card(c,MAP.I[k].l+' (نسخة)',1))});
+  return h;
+}
+function rMedia(p){
+  return Object.keys(MAP.M).filter(k=>MAP.M[k].p===p).map(k=>{
+    const v=OV[k+'|en'],s=v||MAP.M[k].src;
+    return `<div class="it${v?' ov':''}" data-k="${k}">${isImg(s)?`<img class="th" src="${esc(s)}" alt="">`:''}<p class="lb">${esc(s.split('/').pop())}</p><div class="ac"><label><input type="file" hidden accept="image/*,.pdf"><span class="btn">رفع بديل</span></label>${v?'<button class="rs">رجوع للأصل</button>':''}</div></div>`}).join('');
+}
+function render(){
+  const p=$('#pg').value,m=$('#md').value;
+  $('#q').hidden=m!=='tx';
+  $('#list').innerHTML=(m==='tx'?rText(p):m==='it'?rItems(p):rMedia(p))||'<p class="sub">مفيش نتايج.</p>';
+}
+
+$('#list').onclick=async e=>{
+  const b=e.target.closest('button'),card=e.target.closest('.it');if(!b||!card)return;
+  const k=card.dataset.k,p=$('#pg').value,c=b.classList;
+  try{
+    if(c.contains('sv')){
+      const rows=['en','ar'].map(l=>({key:k,lang:l,value:card.querySelector('.'+l).value})).filter(r=>r.value!==cur(k,r.lang));
+      if(!rows.length){toast('مفيش تغيير');return}
+      await put(rows);rows.forEach(r=>OV[k+'|'+r.lang]=r.value);toast('اتحفظ ✓');
+    }else if(c.contains('rs')){
+      await del('key=eq.'+enc(k));delete OV[k+'|en'];delete OV[k+'|ar'];toast('رجع للأصل ✓');
+    }else if(c.contains('hd')){
+      if(OV[k+'|en']==='hide'){await del('key=eq.'+enc(k));delete OV[k+'|en']}else{await put([{key:k,lang:'en',value:'hide'}]);OV[k+'|en']='hide'}
+      toast('تمام ✓');
+    }else if(c.contains('du')){
+      const n='cl.'+p+'.'+Date.now().toString(36),v=JSON.stringify({of:k});
+      await put([{key:n,lang:'en',value:v}]);OV[n+'|en']=v;toast('اتعمل نسخة، عدّل نصوصها من تبويب النصوص ✓');
+    }else if(c.contains('dl')){
+      await del('key=like.'+enc(k)+'*');Object.keys(OV).forEach(x=>{if(x.startsWith(k))delete OV[x]});toast('اتحذف ✓');
+    }else return;
+    const y=scrollY;render();scrollTo(0,y);
+  }catch(x){toast(x.message)}
+};
+$('#list').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0],k=e.target.closest('.it')?.dataset.k;if(!f||!k)return;
+  try{
+    const n=Date.now().toString(36)+'-'+f.name.replace(/[^\w.\-]/g,'_');
+    const r=await fetch(C.url+'/storage/v1/object/site-assets/'+n,{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+S.access_token,'Content-Type':f.type||'application/octet-stream'},body:f});
+    if(!r.ok)throw new Error('الرفع فشل ('+r.status+')، سجّل دخول تاني وجرب');
+    const u=C.url+'/storage/v1/object/public/site-assets/'+n;
+    await put([{key:k,lang:'en',value:u}]);OV[k+'|en']=u;toast('اترفع ✓');render();
+  }catch(x){toast(x.message)}
+};
+start();
+</script>
+</body>
+</html>

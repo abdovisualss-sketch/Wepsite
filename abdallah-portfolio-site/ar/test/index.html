@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 12px; color: #fff; background-color: #262626; }
+    h3 { margin-top: 0; font-size: 14px; text-align: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      background: #3b3b3b; color: #fff; border: 1px solid #555;
+      padding: 10px; border-radius: 6px; cursor: pointer; font-size: 11px;
+      transition: background 0.2s;
+    }
+    button:hover { background: #0d6efd; border-color: #0d6efd; }
+  </style>
+</head>
+<body>
+  <h3>مقاسات السوشيال</h3>
+  <div class="grid">
+    <button onclick="createDoc(1080, 1080)">Square (1080x1080)</button>
+    <button onclick="createDoc(1080, 1350)">Portrait (1080x1350)</button>
+    <button onclick="createDoc(1080, 1920)">Story (1080x1920)</button>
+    <button onclick="createDoc(1200, 630)">Banner (1200x630)</button>
+  </div>
+
+  <script>
+    const { app } = require("photoshop");
+    async function createDoc(w, h) {
+      await app.createDocument({ width: w, height: h, resolution: 72, mode: "RGBColor" });
+    }
+  </script>
+</body>
+</html>

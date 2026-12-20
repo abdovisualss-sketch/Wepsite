@@ -91,7 +91,9 @@ img.bs-lg { width: auto; max-width: min(70vw, var(--w, 520px)); object-fit: cont
 }
 
 /* Brand band under the hero */
-#bb { padding: clamp(3rem, 8vw, 6rem) 0; border-top: 2px solid var(--ink); }
+/* the rule under the hero is drawn inside .w so it is exactly as wide as the Giza / Portfolio rule above */
+#bb { padding: 0 0 clamp(3rem, 8vw, 6rem); border-top: 0; }
+#bb > .w::before { content: ""; display: block; height: 2px; background: var(--ink); margin-bottom: clamp(3rem, 8vw, 6rem); }
 #bb .bbp { max-width: 46ch; margin-top: .6rem; color: var(--mute); }
 .bbg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; margin-top: 2rem; }
 .bt, .bt:hover { display: flex; flex-direction: column; align-items: stretch; gap: .8rem; text-align: start; padding: 1rem 1rem 1.2rem; border-radius: 14px; border: 2px solid var(--ink); background: var(--sb); color: var(--sk); cursor: pointer; transition: transform .25s; }

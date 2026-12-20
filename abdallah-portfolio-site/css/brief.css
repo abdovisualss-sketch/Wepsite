@@ -1,0 +1,78 @@
+/* brief.css — styles for the "Brief me" builder on the contact page (pairs with js/brief.js).
+   Uses the site tokens (--ink / --bg / --mute), so dark mode and RTL follow automatically. */
+
+.bf .pri { max-width: 52ch; }
+
+#bf-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  grid-template-areas: "f p" "a p";
+  grid-template-rows: auto 1fr;
+  gap: 2.4rem clamp(1.5rem, 4vw, 3.5rem);
+}
+.bf-fa { grid-area: f; }
+.bf-pa { grid-area: p; align-self: start; position: sticky; top: 96px; }
+.bf-aa { grid-area: a; }
+
+/* form */
+.bf-f { display: grid; gap: 2rem; }
+.bf-f fieldset { border: 0; padding: 0; min-width: 0; }
+.bf-f legend, .bf-l { display: block; padding: 0; margin-bottom: .8rem; font: 600 .95rem/1.4 var(--b); }
+.bf-f legend small { margin-inline-start: .7rem; font: 300 .85rem var(--b); color: var(--mute); }
+.bf-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+
+.bf-ch { display: flex; flex-wrap: wrap; gap: .6rem; }
+.bf-c { position: relative; cursor: pointer; }
+.bf-c input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bf-c span { display: inline-block; border: 2px solid var(--ink); border-radius: 99px; padding: .45rem 1.05rem; font: 600 .85rem/1.4 var(--b); transition: background .2s, color .2s, translate .25s, box-shadow .25s; }
+.bf-c:hover span { translate: -2px -2px; box-shadow: 3px 3px 0 var(--ink); }
+.bf-c input:checked + span { background: var(--ink); color: var(--bg); }
+.bf-c input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.bf-g input, .bf-g textarea { width: 100%; font: 400 1rem/1.5 var(--b); color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: .55rem 0; }
+.bf-g textarea { min-height: 8rem; resize: vertical; border: 2px solid var(--ink); padding: .8rem 1rem; }
+.bf-g input::placeholder, .bf-g textarea::placeholder { color: var(--mute); opacity: 1; }
+.bf-g input:focus-visible, .bf-g textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* the live brief */
+.bf-p { border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); background: var(--bg); padding: clamp(1.2rem, 3vw, 2rem); max-height: calc(100vh - 130px); overflow: auto; }
+.bf-ph { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.bf-ph .d { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+.bf-dt, .bf-to, .bf-al { font-size: .85rem; color: var(--mute); }
+.bf-to { margin: .8rem 0 1.2rem; overflow-wrap: anywhere; }
+.bf-rows { display: grid; gap: .7rem; margin: 0; }
+.bf-rows > div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
+.bf-rows dt { font-weight: 600; font-size: .9rem; color: var(--mute); }
+.bf-rows dd { margin: 0; overflow-wrap: anywhere; }
+.bf-al { margin: 1.4rem 0 .4rem; font-weight: 600; }
+.bf-ab { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bf-e { color: var(--mute); }
+
+/* actions */
+.bf-b { display: flex; flex-wrap: wrap; gap: .9rem; }
+.bf .btn { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; }
+.bf button.btn { border-radius: 0; }
+.bf .btn .ic { width: 1.3em; height: 1.3em; }
+.bf .btn[aria-disabled=true] { opacity: .4; cursor: not-allowed; }
+.bf .btn[aria-disabled=true]:hover { translate: none; box-shadow: none; background: var(--ink); color: var(--bg); }
+.bf .btn.o[aria-disabled=true]:hover { background: transparent; color: var(--ink); }
+.bf-st { margin-top: 1rem; min-height: 1.7em; font-size: .9rem; color: var(--mute); max-width: 52ch; }
+
+[lang=ar] .bf-f legend, [lang=ar] .bf-l { font-size: 1.1rem; }
+[lang=ar] .bf-f legend small, [lang=ar] .bf-dt, [lang=ar] .bf-to, [lang=ar] .bf-al, [lang=ar] .bf-st, [lang=ar] .bf-rows dt { font-size: 1rem; }
+[lang=ar] .bf-c span { font-size: 1rem; letter-spacing: 0; }
+[lang=ar] .bf-ph .d { font-size: clamp(2.1rem, 4vw, 3.2rem); }
+
+@media (max-width: 860px) {
+  #bf-app { grid-template-columns: 1fr; grid-template-areas: "f" "p" "a"; grid-template-rows: none; }
+  .bf-pa { position: static; }
+  .bf-p { max-height: none; box-shadow: 6px 6px 0 var(--ink); }
+}
+@media (max-width: 520px) {
+  .bf-2 { grid-template-columns: 1fr; }
+  .bf-rows > div { grid-template-columns: 1fr; gap: .1rem; }
+  .bf-b .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bf *, .bf *::before { transition: none !important; }
+}

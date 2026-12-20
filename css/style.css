@@ -352,7 +352,7 @@ nav ul a[aria-current=page] { text-decoration: underline; text-underline-offset:
 @keyframes avp { 0%, 100% { opacity: 1; box-shadow: 0 0 0 2px rgba(31, 168, 85, .35); } 50% { opacity: .65; box-shadow: 0 0 0 3px rgba(31, 168, 85, .5); } }
 [lang=ar] .av { font-size: 1.05rem; }
 
-.pfg { display: grid; grid-template-columns: 1fr 1fr 2fr; border: 2px solid var(--ink); }
+.pfg { display: grid; grid-template-columns: 1fr 2fr; border: 2px solid var(--ink); }
 .pfg > div { padding: 1.4rem 1.6rem; border-inline-end: 2px solid var(--ink); }
 .pfg > div:last-child { border: 0; }
 .pfg .d { display: block; font-size: clamp(2.2rem, 4vw, 3.6rem); }
@@ -844,3 +844,28 @@ nav ul a[aria-current=page] { font-weight: 700; letter-spacing: .093em; }
 
 /* ===== Services: no 01-05 markers (the services are not a sequence) ===== */
 .sv.sv5 :is(h2, h3) { margin-top: 0; }
+
+/* ===== Hero polish: balanced intro, stats on their own row ===== */
+.hero .sub { max-width: 54ch; text-wrap: balance; }
+.hc .hstat { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 0; margin: 0; }
+.hstat-i { display: flex; align-items: center; gap: .75rem; }
+.hstat-i + .hstat-i { margin-inline-start: 1.75rem; padding-inline-start: 1.75rem; border-inline-start: 2px solid var(--ink); }
+.hstat-i .d { font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1; }
+.hstat-i > span:last-child { max-width: 14ch; font-size: .85rem; line-height: 1.3; color: var(--mute); text-wrap: balance; }
+[lang=ar] .hstat-i > span:last-child { font-size: .95rem; }
+.hc .sk { margin-top: 0; }
+
+/* ===== Hero on phones: full-width photo, tidy button grid, two equal stat cells ===== */
+@media (max-width: 600px) {
+  .hg { gap: 1.5rem; margin: 1.5rem 0 2rem; }
+  .ph { max-width: none; aspect-ratio: 1 / 1.1; }
+  .ph img { object-position: 50% 15%; }
+  .hc { gap: 1.25rem; }
+  .hc .cta { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 0; }
+  .hc .cta .btn { text-align: center; padding: .95rem .5rem; }
+  .hc .cta .btn:first-child { grid-column: 1 / -1; }
+  .hc .hstat { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .hstat-i { flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .hstat-i + .hstat-i { margin-inline-start: 0; padding-inline-start: 1.25rem; border-inline-start: 2px solid var(--ink); }
+  .hstat-i > span:last-child { max-width: none; }
+}
